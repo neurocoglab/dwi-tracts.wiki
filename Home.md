@@ -10,9 +10,41 @@ Your input files must be structured and named in a predictable way, as specified
 
 ## Input
 
-The preprocessing scripts require all relevant data for [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide) processing. Data can be organized subject-first (`general` > `dir_format` = "subject_first") or modality-first (`general` > `dir_format` = "modality_first").
+The preprocessing scripts require all relevant data for [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide) processing. Data can be organized subject-first (`general.dir_format` = "subject_first") or modality-first (`general.dir_format` = "modality_first"). Default behaviour is modality-first.
 
 ### Imaging data
+
+Folders must be structured hierarchically as:
+
+* Modality-first: "`general.root_dir`/`general.convert_dir`/dwi/{subject_uid}/{data}"
+* Subject-first: "`general.root_dir`/`general.convert_dir`/{subject_uid}/dwi/{data}"
+
+{subject_uid} can have a prefix, specified by `general.prefix`.
+
+{data} consists of:
+
+* 4D diffusion-weighted image (NIFTI format, gzipped): "{subject_uid}`general.dwi_suffix`.nii.gz"
+* Text file containing gradient orientation vectors (three values per line): "{subject_uid}`general.dwi_suffix`.bvec"
+* Text file containing gradient magnitudes (one value per line): "{subject_uid}`general.dwi_suffix`.bval"
+
+A sample modality-first input dataset would look like:
+
+```
+root_dir/
+ ├── converted/
+ │    └── dwi/
+ │         ├── sub0001/
+ │         │    ├── sub0001-dwi.nii.gz
+ │         │    ├── sub0001-dwi.bval
+ │         │    └── sub0001-dwi.bvec
+ │         └─── sub0002/
+ │              ├── sub0002-dwi.nii.gz
+ │              ├── sub0002-dwi.bval
+ │              └── sub0002-dwi.bvec
+ ├── derived
+ ├── original
+ ├── metadata
+```
 
 ### Regions of interest
 
