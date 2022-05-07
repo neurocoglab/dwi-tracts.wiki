@@ -57,9 +57,7 @@ root_dir/
  │    │    ├── dwi/
  │    │         ├── sub0001-dwi.nii.gz
  │    │         ├── sub0001-dwi.bval
- │    │         └── sub0001-dwi.bvec
- │    │    
- │    │
+ │    │         └── sub0001-dwi.bvec   
  │    ├── sub0002/
  │         ├── smri/ 
  │         ├── dwi/
