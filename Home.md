@@ -27,23 +27,49 @@ Folders must be structured hierarchically as:
 * Text file containing gradient orientation vectors (three values per line): "{subject_uid}`general.dwi_suffix`.bvec"
 * Text file containing gradient magnitudes (one value per line): "{subject_uid}`general.dwi_suffix`.bval"
 
-A sample modality-first input dataset would look like:
+A sample **modality-first** input dataset would look like:
 
 ```
 root_dir/
  ├── converted/
- │    └── dwi/
+ │    ├── smri/
+ │    ├── dwi/
  │         ├── sub0001/
  │         │    ├── sub0001-dwi.nii.gz
  │         │    ├── sub0001-dwi.bval
  │         │    └── sub0001-dwi.bvec
- │         └─── sub0002/
+ │         ├─── sub0002/
  │              ├── sub0002-dwi.nii.gz
  │              ├── sub0002-dwi.bval
  │              └── sub0002-dwi.bvec
- ├── derived
- ├── original
- ├── metadata
+ │    
+ ├── derived/
+ ├── original/
+ ├── metadata/
+```
+A sample **subject-first** input dataset would look like:
+
+```
+root_dir/
+ ├── converted/
+ │    ├── sub0001/
+ │    │    ├── smri/
+ │    │    ├── dwi/
+ │    │         ├── sub0001-dwi.nii.gz
+ │    │         ├── sub0001-dwi.bval
+ │    │         └── sub0001-dwi.bvec
+ │    │    
+ │    │
+ │    ├── sub0002/
+ │         ├── smri/ 
+ │         ├── dwi/
+ │              ├── sub0002-dwi.nii.gz
+ │              ├── sub0002-dwi.bval
+ │              └── sub0002-dwi.bvec         
+ │                 
+ ├── derived/
+ ├── original/
+ ├── metadata/
 ```
 
 ### Regions of interest
