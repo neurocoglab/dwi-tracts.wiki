@@ -10,9 +10,11 @@ Your input files must be structured and named in a predictable way, as specified
 
 ## Input
 
-The preprocessing scripts require all relevant data for [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide) processing. Data can be organized subject-first (`general.dir_format` = "subject_first") or modality-first (`general.dir_format` = "modality_first"). Default behaviour is modality-first.
+### Preprocessing
 
-### Imaging data
+Configurations for this step are specified in the "preprocessing" configuration file (see below).
+
+The preprocessing scripts require all relevant data for [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide) processing. Data can be organized subject-first (`general.dir_format` = "subject_first") or modality-first (`general.dir_format` = "modality_first"). Default behaviour is modality-first. 
 
 Folders must be structured hierarchically as:
 
@@ -70,7 +72,17 @@ root_dir/
  ├── metadata/
 ```
 
-### Regions of interest
+Regions of interest (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by the "preprocessing" configuration parameter `probtrackx.roi_dir`/`probtrackx.network_name`. This can be outside the root directory.
+
+### Tract determination
+
+Configurations for this step are specified in the "tracts" configuration file (see below).
+
+Output files produced by the preprocessing steps will be used as the input for the tract determination step (see below for details).
+
+ROI files for this step must be located in the directory specified by the configuration parameters `general.rois_dir`/`general.network_name`. They must be identical to the ROIs used in the preprocessing step. This can be outside the root directory.
+
+### Statistical analyses
 
 ## Output
 
