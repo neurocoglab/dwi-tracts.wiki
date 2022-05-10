@@ -72,7 +72,7 @@ root_dir/
  ├── metadata/
 ```
 
-Regions of interest (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by the "preprocessing" configuration parameter `probtrackx.roi_dir`/`probtrackx.network_name`. This can be outside the root directory.
+Regions of interest (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by the "preprocessing" configuration parameter `probtrackx.roi_dir`. This can be outside the root directory.
 
 ### Tract determination
 
@@ -80,9 +80,15 @@ Configurations for this step are specified in the "tracts" configuration file (s
 
 Output files produced by the preprocessing steps will be used as the input for the tract determination step (see below for details).
 
-ROI files for this step must be located in the directory specified by the configuration parameters `general.rois_dir`/`general.network_name`. They must be identical to the ROIs used in the preprocessing step. This can be outside the root directory.
+ROI files for this step must be located in the directory specified by the configuration parameters `general.rois_dir`. They must be identical to the ROIs used in the preprocessing step. This can be outside the root directory.
 
 ### Statistical analyses
+
+Configurations for this step are specified in the "glm" configuration file (see below).
+
+Output files produced by the tract determination step will be used as the input for the statistical analysis step (see below for details).
+
+Metadata containing variables to be included in the GLM analyses must be provided in the form of CSV files, and located in a directory specified by `general.root_dir`/`general.metadata_dir`.
 
 ## Output
 
