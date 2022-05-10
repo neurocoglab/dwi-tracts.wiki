@@ -88,11 +88,13 @@ Configurations for this step are specified in the "glm" configuration file (see 
 
 Output files produced by the tract determination step will be used as the input for the statistical analysis step (see below for details).
 
-Metadata containing variables to be included in the GLM analyses must be provided in the form of CSV files, and located in a directory specified by `general.root_dir`/`general.metadata_dir`.
+Metadata containing variables to be included in the GLM analyses must be provided in the form of CSV files, and located in a directory specified by configuration parameters `general.root_dir`/`general.metadata_dir`.
 
 ## Output
 
 ### Preprocessing
+
+The `run_bedpostx.py` scripts  
 
 ### Tract determination
 
