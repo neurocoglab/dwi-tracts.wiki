@@ -8,7 +8,7 @@ Note that in the below, shaded `text` refers to configuration parameters specifi
 
 Processing for dwi-tracts is done in three steps (refer to the publication for details):
 
-1. Preprocessing: this step takes NIFTI-format DWI data, along with binarized ROI images, and runs:
+1. **Preprocessing**: this step takes NIFTI-format DWI data, along with binarized ROI images, and runs:
 * Eddy-current correction (eddy_correct)
 * Extraction of mean B0 image
 * Brain extraction (bet2)
@@ -16,8 +16,8 @@ Processing for dwi-tracts is done in three steps (refer to the publication for d
 * BedpostX
 * ProbtrackX
 * Generate affine (flirt) and nonlinear (fnirt) transforms between FA ↔ ICBM152
-2. Tract Determination: this step uses the streamline distributions generated in (1) to estimate "core" spatial trajectories and tract-specific anisotropy (TSA)
-3. Statistical Analysis: this step analyzes linear regression models with TSA as the outcome variable, and corrects for family-wise error
+2. **Tract Determination**: this step uses the streamline distributions generated in (1) to estimate "core" spatial trajectories and tract-specific anisotropy (TSA)
+3. **Statistical Analysis**: this step analyzes linear regression models with TSA as the outcome variable, and corrects for family-wise error
 
 The steps you need to take are:
 
@@ -26,16 +26,10 @@ The steps you need to take are:
 3. Define your regions of interest (ROIs) as separate binarized NIFTI files, located in their own folder. 
 4. Create a text file listing the names (without extensions) of these ROI files
 5. Specify the three JSON-format configuration files
-
-Preprocessing:
-6. Run `run_bedpostx.py`; or, if you prefer the GPU version, run `bedpostx_preproc.py`, bedpostx_gpu.py`, `bedpostx_postproc.py`, sequentially
-7. Run `run_probtrackx.py`
-
-Tract determination:
-8. Using Jupyter Notebook, open "Compute Tract Metrics.ipynb" and run each step sequentially
-
-Statistical analysis:
-9. Using Jupyter Notebook, open "GLM Analysis.ipynb" and run each step sequentially
+6. Run [run_bedpostx.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx.py); or, if you prefer the GPU version, run [bedpostx_preproc.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_preproc.py), [run_bedpostx_gpu.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_gpu.py), and [bedpostx_postproc.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_postproc.py), sequentially
+7. Run [run_probtrackx.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_probtrackx.py)
+8. Using [Jupyter Notebook](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjq7drOz-b3AhU6gf0HHQaDBL0QFnoECAoQAQ&url=https%3A%2F%2Fjupyter.org%2F&usg=AOvVaw2CO9GvtNGTFyG73jZ1Pd1Y), open [Compute Tract Metrics.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/Compute%20Tract%20Metrics.ipynb) and run each step sequentially
+9. Using Jupyter Notebook, open [GLM Analysis.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/GLM%20Analysis.ipynb) and run each step sequentially
 
 # Configuration files
 
