@@ -31,7 +31,7 @@ The actions you need to take are:
 8. Using [Jupyter Notebook](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjq7drOz-b3AhU6gf0HHQaDBL0QFnoECAoQAQ&url=https%3A%2F%2Fjupyter.org%2F&usg=AOvVaw2CO9GvtNGTFyG73jZ1Pd1Y), open [Compute Tract Metrics.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/Compute%20Tract%20Metrics.ipynb) and run each step sequentially
 9. Using Jupyter Notebook, open [GLM Analysis.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/GLM%20Analysis.ipynb) and run each step sequentially
 
-# Configuration Files
+# Configuration
 
 Configuration files specify all aspects of the processing, including path specification for data input/output, parameters to the various processes, the statistical models to analyze, etc. There are three configuration files, for each of the three main steps. They are specified in [JSON](https://en.wikipedia.org/wiki/JSON) format. 
 
@@ -71,7 +71,7 @@ A skeleton preprocessing configuration file is provided [here](https://github.co
 * **glm**: GLM specifications are provided here
 * **traces**: These parameters control the extraction of tracts for GLM analysis, such as tract threshold `glm.general.tract_threshold` and false discovery rate error correction method `glm.general.fdr_method`
 
-# Input Files
+# Input
 
 Your input files must be structured and named in a predictable way, as specified below. (Note, this will support [BIDS](https://bids.neuroimaging.io/) input format in the near future).
 
@@ -143,7 +143,7 @@ root_dir/
 
 **Covariates** for GLM analysis must be provided as a comma-separated values ([CSV](https://en.wikipedia.org/wiki/Comma-separated_values)) file, located at `glm.general.covariates_file`. The file must have a header line, and a column named "Subject" containing subject identifiers matching the folder names above. Variables can be continuous or categorical; in the latter case, the variable needs to be specified as described [here](config-glm).
 
-# Output Files
+# Output
 
 ## Preprocessing
 
