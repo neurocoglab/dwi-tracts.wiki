@@ -9,13 +9,13 @@ Note that in the below, shaded `text` refers to configuration parameters specifi
 Processing for dwi-tracts is done in three steps (refer to the publication for details):
 
 1. **Preprocessing**: this step takes NIFTI-format DWI data, along with binarized ROI images, and runs:
-* Eddy-current correction (eddy_correct)
-* Extraction of mean B0 image
-* Brain extraction (bet2)
-* DTI estimation (dtifit)
-* BedpostX
-* ProbtrackX
-* Generate affine (flirt) and nonlinear (fnirt) transforms between FA ↔ ICBM152
+    * Eddy-current correction (eddy_correct)
+    * Extraction of mean B0 image
+    * Brain extraction (bet2)
+    * DTI estimation (dtifit)
+    * BedpostX
+    * ProbtrackX
+    * Generate affine (flirt) and nonlinear (fnirt) transforms between FA ↔ ICBM152
 2. **Tract Determination**: this step uses the streamline distributions generated in (1) to estimate "core" spatial trajectories and tract-specific anisotropy (TSA)
 3. **Statistical Analysis**: this step analyzes linear regression models with TSA as the outcome variable, and corrects for family-wise error
 
@@ -46,8 +46,20 @@ A skeleton preprocessing configuration file is provided [here](https://github.co
 * **general**: These are general parameters, specifying file I/O paths, file naming components (e.g., `preproc.general.prefix` inserts the given text into the file name when loading input data), and runtime behaviour (e.g., `preproc.general.verbose` indicates that the scripts should write a lot of text to the console).
 * **bedpostx**: These are parameters that specify information critical for all preprocessing steps up to and including the bedpostx call.
 * **probtrackx**: These are parameters that specify information critical for the probtrackx step; many are parameters to be passed to the executable.
+* **scheduler**: These parameters specify whether/how to run scheduler jobs, typically on a [compute cluster](https://en.wikipedia.org/wiki/Computer_cluster).
 
 ## Tract determination
+
+Detailed description [here](config-tracts).
+
+A skeleton preprocessing configuration file is provided [here](https://github.com/neurocoglab/dwi-tracts/blob/master/project/config_tracts.json). It has six components:
+
+* **general**: These are parameters specifying general properties, such as file I/O paths and execution behaviour.
+* **average_tracts**: These parameters control the tract averaging step in tract determination
+* **gaussians**: These parameters control generation of the spatial uncertainty field (Phi, or Φ, in the original article)
+* **average_directions**: These parameters control the estimation of average streamline orientations
+* **tract_metrics**: These parameters control the estimation of tract metrics, such as FA.
+* **dwi_regressions**: These parameters specify estimation of the TSA metric.
 
 ## Statistical analysis
 
