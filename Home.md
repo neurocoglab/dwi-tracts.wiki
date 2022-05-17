@@ -77,7 +77,9 @@ Your input files must be structured and named in a predictable way, as specified
 
 ## Preprocessing
 
-The preprocessing scripts require all relevant data for [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide) processing. Data can be organized subject-first (`preproc.general.dir_format` = "subject_first") or modality-first (`preproc.general.dir_format` = "modality_first"). Default behaviour is **modality-first**. 
+### Image Data
+
+The preprocessing scripts require all relevant neuroimaging data for [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide) processing. Data can be organized subject-first (`preproc.general.dir_format` = "subject_first") or modality-first (`preproc.general.dir_format` = "modality_first"). Default behaviour is **modality-first**. 
 
 Folders must be structured hierarchically as:
 
@@ -135,9 +137,13 @@ root_dir/
  ├── metadata/
 ```
 
-**Subjects** to be processed must be provided in a text file with no header, and one ID per line. This is specified by `preproc.general.subjects_file`.
+### Subjects
 
-**Regions of interest** (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by `preproc.probtrackx.roi_dir`. This can be outside the root directory. ROIs to be included for a specific run (i.e., network) must be provided as a text file with no header, and one ROI per line, without path or extension. This file is specified as `preproc.probtrackx.roi_list`.
+Subjects to be processed must be provided in a text file with no header, and one ID per line. This is specified by `preproc.general.subjects_file`. Do _not_ include the prefix in these IDs.
+
+### Regions of Interest
+
+Regions of interest (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by `preproc.probtrackx.roi_dir`. This can be outside the root directory. ROIs to be included for a specific run (i.e., network) must be provided as a text file with no header, and one ROI per line, without path or extension. This file is specified as `preproc.probtrackx.roi_list`.
 
 ## Statistical Analysis
 
