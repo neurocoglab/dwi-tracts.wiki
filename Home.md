@@ -4,7 +4,7 @@ This page will take you through the basic steps involved in going from T1w and D
 
 Note that in the below, shaded `text` refers to configuration parameters specified in JSON files (see "Configuration files" below).
 
-# General Idea
+# The Gist
 
 Processing for dwi-tracts is done in three steps (refer to the publication for details):
 
@@ -15,7 +15,18 @@ Processing for dwi-tracts is done in three steps (refer to the publication for d
 * DTI estimation (dtifit)
 * BedpostX
 * ProbtrackX
+* Generate affine (flirt) and nonlinear (fnirt) transforms between FA ↔ ICBM152
+2. Tract Determination: this step uses the streamline distributions generated in (1) to estimate "core" spatial trajectories and tract-specific anisotropy (TSA)
+3. Statistical Analysis: this step analyzes linear regression models with TSA as the outcome variable, and corrects for family-wise error
 
+The steps you need to take are:
+
+1. Copy the dwi-tracts repository to a new folder
+2. Ensure your input data are organized and named in a way that is expected by Step 1 above. This organization is specified below.
+3. Define your regions of interest (ROIs) as separate binarized NIFTI files, located in their own folder. 
+4. Create a text file listing the names (without extensions) of these ROI files
+5. Specify the three JSON-format configuration files
+6. Run `run_bedpostx.py` or, if you want to run the GPU version, run `bedpostx_preproc.py`, bedpostx_gpu.py`, 
 
 # Configuration files
 
