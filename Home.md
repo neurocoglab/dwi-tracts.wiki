@@ -19,7 +19,7 @@ Processing for dwi-tracts is done in three steps (refer to the publication for d
 2. **Tract Determination**: this step uses the streamline distributions generated in (1) to estimate "core" spatial trajectories and tract-specific anisotropy (TSA)
 3. **Statistical Analysis**: this step analyzes linear regression models with TSA as the outcome variable, and corrects for family-wise error
 
-The steps you need to take are:
+The actions you need to take are:
 
 1. Copy the dwi-tracts repository to a new folder
 2. Ensure your input data are organized and named in a way that is expected by Step 1 above. This organization is specified below.
@@ -33,13 +33,25 @@ The steps you need to take are:
 
 # Configuration files
 
+Configuration files specify all aspects of the processing, including path specification for data input/output, parameters to the various processes, the statistical models to analyze, etc. There are three configuration files, for each of the three main steps. They are specified in JSON format. 
+
+Specific files are described below. Parameters specified in these files are referred to in shaded text in subsequent sections, as `preproc`, `tracts`, and `glms`. Dot notation is used to indicate hierarchy; i.e., `preproc.general.root_dir`.
+
 ## Preprocessing
+
+Detailed description [here](config-preprocessing).
+
+A skeleton preprocessing configuration file is provided [here](https://github.com/neurocoglab/dwi-tracts/blob/master/project/config_preprocess.json). It has four components:
+
+* **general**: These are general parameters, specifying file I/O paths, file naming components (e.g., `preproc.general.prefix` inserts the given text into the file name when loading input data), and runtime behaviour (e.g., `preproc.general.verbose` indicates that the scripts should write a lot of text to the console).
+* **bedpostx**: These are parameters that specify information critical for all preprocessing steps up to and including the bedpostx call.
+* **probtrackx**: These are parameters that specify information critical for the probtrackx step; many are parameters to be passed to the executable.
 
 ## Tract determination
 
 ## Statistical analysis
 
-# File structure
+# Input file structure
 
 Your input files must be structured and named in a predictable way, as specified below. (Note, this will support [BIDS](https://bids.neuroimaging.io/) input format in the near future).
 
@@ -47,24 +59,22 @@ Your input files must be structured and named in a predictable way, as specified
 
 ### Preprocessing
 
-Configurations for this step are specified in the "preprocessing" configuration file (see below).
-
-The preprocessing scripts require all relevant data for [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide) processing. Data can be organized subject-first (`general.dir_format` = "subject_first") or modality-first (`general.dir_format` = "modality_first"). Default behaviour is modality-first. 
+The preprocessing scripts require all relevant data for [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide) processing. Data can be organized subject-first (`preproc.general.dir_format` = "subject_first") or modality-first (`preproc.general.dir_format` = "modality_first"). Default behaviour is **modality-first**. 
 
 Folders must be structured hierarchically as:
 
-* Modality-first: "`general.root_dir`/`general.convert_dir`/dwi/{subject_uid}/{data}"
-* Subject-first: "`general.root_dir`/`general.convert_dir`/{subject_uid}/dwi/{data}"
+* Modality-first: "`preproc.general.root_dir`/`preproc.general.convert_dir`/dwi/{subject_uid}/{data}"
+* Subject-first: "`preproc.general.root_dir`/`preproc.general.convert_dir`/{subject_uid}/dwi/{data}"
 
-{subject_uid} can have a prefix, specified by `general.prefix`.
+{subject_uid} can have a prefix, specified by `preproc.general.prefix`.
 
 {data} consists of:
 
-* 4D diffusion-weighted image (NIFTI format, gzipped): "{subject_uid}`general.dwi_suffix`.nii.gz"
-* Text file containing gradient orientation vectors (three values per line): "{subject_uid}`general.dwi_suffix`.bvec"
-* Text file containing gradient magnitudes (one value per line): "{subject_uid}`general.dwi_suffix`.bval"
+* 4D diffusion-weighted image (NIFTI format, gzipped): "{subject_uid}`preproc.general.dwi_suffix`.nii.gz"
+* Text file containing gradient orientation vectors (three values per line): "{subject_uid}`preproc.general.dwi_suffix`.bvec"
+* Text file containing gradient magnitudes (one value per line): "{subject_uid}`preproc.general.dwi_suffix`.bval"
 
-A sample **modality-first** input dataset would look like:
+A sample **modality-first** input dataset (with `preproc.general.dwi_suffix` = "-dwi") would look like:
 
 ```
 root_dir/
@@ -107,23 +117,7 @@ root_dir/
  ├── metadata/
 ```
 
-Regions of interest (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by the "preprocessing" configuration parameter `probtrackx.roi_dir`. This can be outside the root directory.
-
-### Tract determination
-
-Configurations for this step are specified in the "tracts" configuration file (see below).
-
-Output files produced by the preprocessing steps will be used as the input for the tract determination step (see below for details).
-
-ROI files for this step must be located in the directory specified by the configuration parameters `general.rois_dir`. They must be identical to the ROIs used in the preprocessing step. This can be outside the root directory.
-
-### Statistical analyses
-
-Configurations for this step are specified in the "glm" configuration file (see below).
-
-Output files produced by the tract determination step will be used as the input for the statistical analysis step (see below for details).
-
-Metadata containing variables to be included in the GLM analyses must be provided in the form of CSV files, and located in a directory specified by configuration parameters `general.root_dir`/`general.metadata_dir`.
+**Regions of interest** (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by `preproc.probtrackx.roi_dir`. This can be outside the root directory.
 
 ## Output
 
