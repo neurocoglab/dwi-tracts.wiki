@@ -137,45 +137,21 @@ root_dir/
  ├── metadata/
 ```
 
+**Subjects** to be processed must be provided in a text file with no header, and one ID per line. This is specified by `preproc.general.subjects_file`.
+
 **Regions of interest** (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by `preproc.probtrackx.roi_dir`. This can be outside the root directory.
 
-## Output
+### Statistical analysis
+
+**Covariates** for GLM analysis must be provided as a comma-separated values ([CSV](https://en.wikipedia.org/wiki/Comma-separated_values)) file, located at `glm.general.covariates_file`. The file must have a header line, and a column named "Subject" containing subject identifiers matching the folder names above. Variables can be continuous or categorical; in the latter case, the variable needs to be specified as described [here](config-glm).
+
+## Output files
 
 ### Preprocessing
-
-The `run_bedpostx.py` scripts  
 
 ### Tract determination
 
 ### Statistical analysis
-
-
-
-# Preprocessing steps
-
-## BedpostX
-
-### Local
-
-### Scheduler
-
-### GPU
-
-## ProbtrackX
-
-### Local
-
-### Scheduler
-
-### GPU
-
-# Tract determination
-
-## Jupyter Notebook
-
-# Statistical analysis
-
-## Jupyter Notebook
 
 
 
