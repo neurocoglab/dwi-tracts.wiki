@@ -2,20 +2,18 @@
 
 This page will take you through the basic steps involved in going from T1w and DWI images (NIFTI format) through preprocessing, tract determination, and statistical analysis. These steps, and relevant theory, are described in [this article](https://andrew.modelgui.org/pubs/reid_et_al_dwitracts_comms_biol_2022.pdf).
 
-Note that in the below, shaded `text` refers to configuration parameters specified in JSON files (see "Configuration files" below).
-
 # The Gist
 
 Processing for dwi-tracts is done in three steps (refer to the publication for details):
 
 1. **Preprocessing**: this step takes NIFTI-format DWI data, along with binarized ROI images, and runs:
-    * Eddy-current correction (eddy_correct)
+    * Eddy-current correction ([eddy_correct](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy))
     * Extraction of mean B0 image
-    * Brain extraction (bet2)
-    * DTI estimation (dtifit)
-    * BedpostX
+    * Brain extraction ([bet2](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/UserGuide))
+    * DTI estimation ([dtifit](https://users.fmrib.ox.ac.uk/~behrens/fdt_docs/fdt_dtifit.html))
+    * [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
     * ProbtrackX
-    * Generate affine (flirt) and nonlinear (fnirt) transforms between FA ↔ ICBM152
+    * Generate affine ([flirt](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FLIRT)) and nonlinear ([fnirt](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FNIRT)) transforms between FA ↔ ICBM152
 2. **Tract Determination**: this step uses the streamline distributions generated in (1) to estimate "core" spatial trajectories and tract-specific anisotropy (TSA)
 3. **Statistical Analysis**: this step analyzes linear regression models with TSA as the outcome variable, and corrects for family-wise error
 
@@ -143,7 +141,11 @@ Subjects to be processed must be provided in a text file with no header, and one
 
 ### Regions of Interest
 
-Regions of interest (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by `preproc.probtrackx.roi_dir`. This can be outside the root directory. ROIs to be included for a specific run (i.e., network) must be provided as a text file with no header, and one ROI per line, without path or extension. This file is specified as `preproc.probtrackx.roi_list`.
+Regions of interest (ROIs) for ProbtrackX streamline generation are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. 
+
+ROI files must be located in the directory specified by `preproc.probtrackx.roi_dir`. This can be outside the root directory. 
+
+ROIs to be included for a specific run (i.e., network) must be provided as a text file with no header, and one ROI per line, without path or extension. This file is specified as `preproc.probtrackx.roi_list`.
 
 ## Statistical Analysis
 
