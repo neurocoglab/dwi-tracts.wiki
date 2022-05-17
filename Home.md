@@ -4,6 +4,27 @@ This page will take you through the basic steps involved in going from T1w and D
 
 Note that in the below, shaded `text` refers to configuration parameters specified in JSON files (see "Configuration files" below).
 
+# General Idea
+
+Processing for dwi-tracts is done in three steps (refer to the publication for details):
+
+1. Preprocessing: this step takes NIFTI-format DWI data, along with binarized ROI images, and runs:
+* Eddy-current correction (eddy_correct)
+* Extraction of mean B0 image
+* Brain extraction (bet2)
+* DTI estimation (dtifit)
+* BedpostX
+* ProbtrackX
+
+
+# Configuration files
+
+## Preprocessing
+
+## Tract determination
+
+## Statistical analysis
+
 # File structure
 
 Your input files must be structured and named in a predictable way, as specified below. (Note, this will support [BIDS](https://bids.neuroimaging.io/) input format in the near future).
@@ -100,13 +121,7 @@ The `run_bedpostx.py` scripts
 
 ### Statistical analysis
 
-# Configuration files
 
-## Preprocessing
-
-## Tract determination
-
-## Statistical analysis
 
 # Preprocessing steps
 
