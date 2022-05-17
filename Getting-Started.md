@@ -1,5 +1,3 @@
-# Getting Started
-
 This page will take you through the basic steps involved in going from T1w and DWI images (NIFTI format) through preprocessing, tract determination, and statistical analysis. These steps, and relevant theory, are described in [this article](https://andrew.modelgui.org/pubs/reid_et_al_dwitracts_comms_biol_2022.pdf).
 
 # The Gist
