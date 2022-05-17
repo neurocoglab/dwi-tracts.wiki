@@ -33,9 +33,9 @@ The actions you need to take are:
 
 # Configuration files
 
-Configuration files specify all aspects of the processing, including path specification for data input/output, parameters to the various processes, the statistical models to analyze, etc. There are three configuration files, for each of the three main steps. They are specified in JSON format. 
+Configuration files specify all aspects of the processing, including path specification for data input/output, parameters to the various processes, the statistical models to analyze, etc. There are three configuration files, for each of the three main steps. They are specified in [JSON](https://en.wikipedia.org/wiki/JSON) format. 
 
-Specific files are described below. Parameters specified in these files are referred to in shaded text in subsequent sections, as `preproc`, `tracts`, and `glms`. Dot notation is used to indicate hierarchy; i.e., `preproc.general.root_dir`.
+Specific files are described below. Parameters specified in these files are referred to in shaded text in subsequent sections, as `preproc`, `tracts`, and `glm`. Dot notation is used to indicate hierarchy; i.e., `preproc.general.root_dir`.
 
 ## Preprocessing
 
@@ -62,6 +62,14 @@ A skeleton preprocessing configuration file is provided [here](https://github.co
 * **dwi_regressions**: These parameters specify estimation of the TSA metric.
 
 ## Statistical analysis
+
+Detailed description [here](config-glm).
+
+A skeleton preprocessing configuration file is provided [here](https://github.com/neurocoglab/dwi-tracts/blob/master/project/config_glm.json). It has three components:
+
+* **general**: These parameters specify general properties such as file I/O (including the location of metadata for analysis)
+* **glm**: GLM specifications are provided here
+* **traces**: These parameters control the extraction of tracts for GLM analysis, such as tract threshold `glm.general.tract_threshold` and false discovery rate error correction method `glm.general.fdr_method`
 
 # Input file structure
 
