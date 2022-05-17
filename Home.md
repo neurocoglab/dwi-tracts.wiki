@@ -26,7 +26,16 @@ The steps you need to take are:
 3. Define your regions of interest (ROIs) as separate binarized NIFTI files, located in their own folder. 
 4. Create a text file listing the names (without extensions) of these ROI files
 5. Specify the three JSON-format configuration files
-6. Run `run_bedpostx.py` or, if you want to run the GPU version, run `bedpostx_preproc.py`, bedpostx_gpu.py`, 
+
+Preprocessing:
+6. Run `run_bedpostx.py`; or, if you prefer the GPU version, run `bedpostx_preproc.py`, bedpostx_gpu.py`, `bedpostx_postproc.py`, sequentially
+7. Run `run_probtrackx.py`
+
+Tract determination:
+8. Using Jupyter Notebook, open "Compute Tract Metrics.ipynb" and run each step sequentially
+
+Statistical analysis:
+9. Using Jupyter Notebook, open "GLM Analysis.ipynb" and run each step sequentially
 
 # Configuration files
 
