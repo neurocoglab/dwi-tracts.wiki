@@ -71,13 +71,11 @@ A skeleton preprocessing configuration file is provided [here](https://github.co
 * **glm**: GLM specifications are provided here
 * **traces**: These parameters control the extraction of tracts for GLM analysis, such as tract threshold `glm.general.tract_threshold` and false discovery rate error correction method `glm.general.fdr_method`
 
-# Input File Structure
+# Input Files
 
 Your input files must be structured and named in a predictable way, as specified below. (Note, this will support [BIDS](https://bids.neuroimaging.io/) input format in the near future).
 
-## Input
-
-### Preprocessing
+## Preprocessing
 
 The preprocessing scripts require all relevant data for [BedpostX](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide) processing. Data can be organized subject-first (`preproc.general.dir_format` = "subject_first") or modality-first (`preproc.general.dir_format` = "modality_first"). Default behaviour is **modality-first**. 
 
@@ -141,17 +139,17 @@ root_dir/
 
 **Regions of interest** (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by `preproc.probtrackx.roi_dir`. This can be outside the root directory.
 
-### Statistical Analysis
+## Statistical Analysis
 
 **Covariates** for GLM analysis must be provided as a comma-separated values ([CSV](https://en.wikipedia.org/wiki/Comma-separated_values)) file, located at `glm.general.covariates_file`. The file must have a header line, and a column named "Subject" containing subject identifiers matching the folder names above. Variables can be continuous or categorical; in the latter case, the variable needs to be specified as described [here](config-glm).
 
-## Output Files
+# Output Files
 
-### Preprocessing
+## Preprocessing
 
-### Tract Determination
+## Tract Determination
 
-### Statistical Analysis
+## Statistical Analysis
 
 
 
