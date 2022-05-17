@@ -137,7 +137,7 @@ root_dir/
 
 **Subjects** to be processed must be provided in a text file with no header, and one ID per line. This is specified by `preproc.general.subjects_file`.
 
-**Regions of interest** (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by `preproc.probtrackx.roi_dir`. This can be outside the root directory.
+**Regions of interest** (ROIs) are defined as binary masks in gzipped NIFTI format (nii.gz). All non-zero voxels will be treated as included in the ROI. For ProbtrackX processing, ROI files must be located in the directory specified by `preproc.probtrackx.roi_dir`. This can be outside the root directory. ROIs to be included for a specific run (i.e., network) must be provided as a text file with no header, and one ROI per line, without path or extension. This file is specified as `preproc.probtrackx.roi_list`.
 
 ## Statistical Analysis
 
