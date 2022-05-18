@@ -383,7 +383,7 @@ python preprocess/run_bedpostx_subjects.py project/config_preprocess.json
 
 **BedpostX steps**: via a **GPU queue** (three passes):
 
-3. Set up the parameters in [bedpostx_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_preproc_job.sh), [bedpostx_gpu_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_gpu_job.sh), [bedpostx_postproc_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_postproc_job.sh) to specify the queue, walltime, memory, etc. You may want to consult your sysadmin for advice on this.
+3. Set up the parameters in [bedpostx_preproc_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_preproc_job.sh), [bedpostx_gpu_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_gpu_job.sh), [bedpostx_postproc_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_postproc_job.sh) to specify the queue, walltime, memory, etc. You may want to consult your sysadmin for advice on this.
 4. Start an SSH session and cd to the main repository directory
 5. Run [run_bedpostx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_subjects.py), passing the configuration file and "preproc" as arguments (first pass):
 
