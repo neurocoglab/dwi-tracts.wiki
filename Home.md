@@ -362,6 +362,8 @@ And the following uploaded:
 * The dwi-tracts repository, including configuration files
 * The source DWI data, organized as above
 
+The steps are as follows (depending on whether you are running on a CPU or GPU cluster):
+
 1. Set `preproc.scheduler.submit` = true
 2. Set `preproc.scheduler.command` to the job submission command for your scheduler (this is sbatch for [SLURM](https://slurm.schedmd.com/sbatch.html))
 
