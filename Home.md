@@ -366,7 +366,7 @@ And the following uploaded:
 * The dwi-tracts repository, including configuration files
 * The relevant input data, as described above
 
-**NOTE**: Test runs (e.g., with single subjects) are recommended to ensure the processing is working, the walltimes and memory allocations are adequate, and to avoid submitting oodles of jobs that annoy your colleagues, etc. Not that I've ever experienced this :flushed:
+**NOTE**: Test runs (e.g., with single subjects) are recommended to ensure the processing is working, the walltimes and memory allocations are adequate, and to avoid submitting oodles of jobs that annoy your colleagues, etc. Not that I've ever experienced this :grimacing:.
 
 The steps are as follows (depending on whether you are running on a CPU or GPU cluster):
 
