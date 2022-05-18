@@ -203,6 +203,52 @@ Files contained in each subject directory are:
 
 ## Tract Determination
 
+Output for the tract determination step will be written to the folder specified by `tracts.general.tracts_dir`/`tracts.general.network_name`. Here, the network name must match a network produced in the preprocessing step. This directory is absolute rather than relative, and is typically outside the root directory for preprocessing (`preproc.general.root_dir`). The folder structure looks like this:
+
+```
+tracts_dir/
+ ├── network1/
+ │     ├── average/
+ │     │    ├── avr_bin_tract_counts_{roi1}_{roi2}.nii.gz
+ │     │    └── avr_min_tract_counts_{roi1}_{roi2}.nii.gz
+ │     ├── avrdir/
+ │     │    └── avrdir_{roi1}_{roi2}.nii.gz
+ │     ├── debug/
+ │     ├── dist/
+ │     │    ├── tract_dist_bidir_{roi1}_{roi2}.nii.gz
+ │     │    └── tract_dist_{roi1}_{roi2}.nii.gz
+ │     ├── figures/
+ │     ├── final/
+ │     │    ├── tract_final_bidir_{roi1}_{roi2}.nii.gz
+ │     │    ├── tract_final_norm_{roi1}_{roi2}.nii.gz
+ │     │    ├── tract_final_{roi1}_{roi2}.nii.gz
+ │     │    └── tract_final_norm_{roi1}_{roi2}.nii.gz
+ │     ├── final.failed/
+ │     │    ├── tract_final_norm_{roi1}_{roi2}.nii.gz
+ │     │    └── tract_final_{roi1}_{roi2}.nii.gz
+ │     ├── gaussians/
+ │     │    ├── gauss_max_{roi1}_{roi2}_ab.nii.gz
+ │     │    └── gauss_max_{roi1}_{roi2}_ba.nii.gz
+ │     ├── gaussians.failed/
+ │     │    ├── gauss_max_{roi1}_{roi2}_ab.nii.gz
+ │     │    └── gauss_max_{roi1}_{roi2}_ba.nii.gz
+ │     ├── log/
+ │     │    ├── failed
+ │     │    ├── success
+ │     │    └── violations
+ │     ├── polylines/
+ │     │    └── maxes_{roi1}_{roi2}_sm{k}.poly3d
+ │     ├── tsa_avr/
+ │     │    └── tsa_avr_{roi1}_{roi2}.nii.gz
+ │     ├── pass_fail.net
+ │     ├── stats_tsa.csv
+ │     ├── subjects_avr_{network}.list
+ │     └── {other files?}
+ ├── network1/
+
+```
+
+
 ## Statistical Analysis
 
 
