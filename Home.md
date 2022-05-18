@@ -153,27 +153,30 @@ ROIs to be included for a specific run (i.e., network) must be provided as a tex
 
 ## Preprocessing
 
-Preprocessing scripts generate output in a folder specified by "`preproc.general.root_dir`/`preproc.general.deriv_dir`". This output is subject-first. The folder structure looks like this:
+Preprocessing scripts generate output in a folder specified by "`preproc.general.root_dir`/`preproc.general.deriv_dir`". This output is subject-first. If `preproc.general.session` is defined, an additional session subdirectory will be generated in each subject directory.
+
+The folder structure looks like this:
 
 ```
 root_dir/
  ├── converted/                
  ├── derived/
  │    ├── sub0001/
- │    │    ├── dwi/
- │    │         ├── bedpostX/
- │    │         │    └── {files}
- │    │         ├── probtrackX/
- │    │         │    ├── network1/
- │    │         │    │     ├── roi1/
- │    │         │    │          └── {files}
- │    │         │    │     ├── roi2/
- │    │         │    │          └── {files}
- │    │         │    ├── network2/
- │    │         │    
- │    │         ├── reg3G/
- │    │         │    └── {files}
- │    │         └── {files}
+ │    │    ├── session?
+ │    │         ├── dwi/
+ │    │              ├── bedpostX/
+ │    │              │    └── {files}
+ │    │              ├── probtrackX/
+ │    │              │    ├── network1/
+ │    │              │    │     ├── roi1/
+ │    │              │    │          └── {files}
+ │    │              │    │     ├── roi2/
+ │    │              │    │          └── {files}
+ │    │              │    ├── network2/
+ │    │              │    
+ │    │              ├── reg3G/
+ │    │              │    └── {files}
+ │    │              └── {files}
  │    │
  │    ├── sub0002/
  │
@@ -203,7 +206,11 @@ Files contained in each subject directory are:
 
 ## Tract Determination
 
-Output for the tract determination step will be written to the folder specified by `tracts.general.tracts_dir`/`tracts.general.network_name`. Here, the network name must match a network produced in the preprocessing step. This directory is absolute rather than relative, and is typically outside the root directory for preprocessing (`preproc.general.root_dir`). The folder structure looks like this:
+### Sample Output
+
+Sample-wise output for the tract determination step will be written to the folder specified by `tracts.general.tracts_dir`/`tracts.general.network_name`. Here, the network name must match a network produced in the preprocessing step. This directory is absolute rather than relative, and is typically outside the root directory for preprocessing (`preproc.general.root_dir`). 
+
+The folder structure looks like this:
 
 ```
 tracts_dir/
@@ -247,7 +254,44 @@ tracts_dir/
  ├── network1/
 
 ```
+Files contained in each subject directory are:
+1. **average/**
+    * avr_bin*.nii.gz, streamline counts for each ROI pair, averaged across participants by (1) binarizing with a threshold and (2) obtaining the proportion of subjects where each voxel value is > 1.
+    * avr_min*.nii.gz, streamline counts for each ROI pair, averaged across participants by taking the minimum across the two directions A→B and B→A.
+2. **avrdir/**
+    * avrdir*.nii.gz, 4D image files for eaxch ROI pair, where each voxel contains the average streamline orientation across all subjects (constrained to be in the positive direction)
+3. **debug/**
+    * Miscellaneous output used for debugging, where `tracts.general.debug` is set to true.
+4. **dist/**
+    * tract_dist*.nii.gz, discrete tract distance estimates for each ROI pair (unidirectional tract), generated using a flood-fill approach
+    * tract_dist_bidir*.nii.gz, discrete tract distance estimates for each ROI pair (bidirectional tract, direction A→B), generated using a flood-fill approach
+5. **figures/**
+    * Various PNG or SVG images containing figures produced by the tract generation process; e.g., TSA distribution histograms
+6. **final/**
+    * tract_final*.nii.gz, the final tract, for each ROI pair, generated as the product of the uncertainty field Phi (Φ) with the average bidirectional distribution
+    * tract_final_norm*.nii.gz, the same but normalized to [0,1] at each discrete distance along the tract
+7. **final.failed/**
+    * Same as (6) but for tracts that have failed
+8. **gaussians/**
+    * gauss_max*ab.nii.gz, Gaussian uncertainty field Phi (Φ), for each ROI pair (direction A→B) generated from core polylines
+    * gauss_max*ba.nii.gz, Gaussian uncertainty field Phi (Φ), for each ROI pair (direction B→A) generated from core polylines
+9. **gaussians.failed/**
+    * Same as (8) but for tracts that have failed
+10. **log/**
+    * failed, count of failed tracts for each ROI pair, and each run
+    * success, count of successful tracts for each ROI pair, and each run
+    * violations, count of constraint violations for each ROI pair, and each run
+11. **polylines/**
+    * maxes_*_sm{k}.poly3d, core polylines generated for each ROI pair, with spatial smoothing across k vertices. This file is in native [ModelGUI](http://www.modelgui.org/) format.
+12. **tsa_avr/**
+    * tsa_avr*.nii.gz, tract-specific anisotropy (TSA), averaged across all participants.
+13. pass_fail.net, [Pajek](http://mrvar.fdv.uni-lj.si/pajek/)-format graph file (can be opened in ModelGUI) with edges weighted by whether they passed (1) or failed (0).
+14. stats_tsa.csv, summary statistics (mean, standard deviation) of TSA for each ROI pair, across all subjects
+15. subjects_avr_{network}.list, list of subject IDs for subjects used in tract determination
 
+### Subject Output
+
+TSA values are generated per subject. Subject-wise output 
 
 ## Statistical Analysis
 
