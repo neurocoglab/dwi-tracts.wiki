@@ -352,7 +352,7 @@ python preprocess/run_bedpostx_subjects.py project/config_preprocess.json
 
 ### Remote
 
-Ensure that your compute cluster has the following installed (you may need to load the relevant modules, consult your sysadmin):
+Ensure that your compute cluster has the following installed (you may need to load the relevant [modules](http://modules.sourceforge.net/), consult your sysadmin):
 
 * FSL version 6+
 * Python 3
@@ -361,8 +361,6 @@ And the following uploaded:
 
 * The dwi-tracts repository, including configuration files
 * The source DWI data, organized as above
-
-
 
 1. Set `preproc.scheduler.submit` = true
 2. Set `preproc.scheduler.command` to the job submission command for your scheduler (this is sbatch for [SLURM](https://slurm.schedmd.com/sbatch.html))
