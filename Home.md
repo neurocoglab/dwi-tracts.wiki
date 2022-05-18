@@ -327,6 +327,32 @@ These files are:
 
 ## Statistical Analysis
 
+# Running
+
+## Preprocessing
+
+Preprocessing can be run locally or remotely on a compute cluster (recommended for large datasets). The following assumes that the data organization and configuration files are properly set as explained above. Preprocessing requires a Linux-based OS and an installation of [FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation) version 6+. A Python 3 installation is also required ([Anaconda](https://www.anaconda.com/products/distribution) is recommended for the next steps).
+
+### Local
+
+1. Set `preproc.scheduler.submit` = false
+2. Open a terminal window and cd to the main repository directory
+3. Run [run_bedpostx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_subjects.py), passing the preprocessing configuration file as an argument:
+
+```
+python preprocess/run_bedpostx_subjects.py project/config_preprocess.json
+```
+
+4. Wait...
+5. Run [run_probtrackx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_probtrackx_subjects.py), passing the preprocessing configuration file as an argument:
+
+```
+python preprocess/run_bedpostx_subjects.py project/config_preprocess.json
+```
+
+## Tract determination
+
+## Statistical Analysis
 
 
 
