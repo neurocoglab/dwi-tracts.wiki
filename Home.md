@@ -351,7 +351,8 @@ python preprocess/run_bedpostx_subjects.py project/config_preprocess.json
 ```
 python preprocess/run_probtrackx_subjects.py project/config_preprocess_{network}.json
 ```
-6. Repeat (5) for any additional networks
+6. Wait some more...
+7. Repeat (5 & 6) for any additional networks
 
 ### Remote
 
