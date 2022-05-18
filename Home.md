@@ -27,7 +27,7 @@ The actions you need to take are:
 8. Using [Jupyter Notebook](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjq7drOz-b3AhU6gf0HHQaDBL0QFnoECAoQAQ&url=https%3A%2F%2Fjupyter.org%2F&usg=AOvVaw2CO9GvtNGTFyG73jZ1Pd1Y), open [Compute Tract Metrics.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/Compute%20Tract%20Metrics.ipynb) and run each step sequentially
 9. Using Jupyter Notebook, open [GLM Analysis.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/GLM%20Analysis.ipynb) and run each step sequentially
 
-Steps 6 and 7 are computationally expensive, and it is recommended to run them on a compute cluster.
+**NOTE**: Steps 6 and 7 are computationally expensive, and it is recommended to run them on a compute cluster.
 
 # Configuration
 
