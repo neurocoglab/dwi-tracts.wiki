@@ -418,6 +418,47 @@ python preprocess/run_probtrackx_subjects.py project/config_preprocess_{network}
 
 ## Tract determination
 
+Tract determination steps are performed in the Python environment. These steps are available as an [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [Compute Tract Metrics.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/Compute%20Tract%20Metrics.ipynb), that can be edited and executed in a browser window. These steps can also be run from a Python console, or embedded in a script.
+
+The steps will be elaborated below:
+
+### 1. Initialization
+
+Tract determination steps are running via a Python class called `DwiTracts`, which is instantiated with a set of parameters loaded from a JSON configuration file:
+
+```
+import json
+from dwitracts.main import DwiTracts
+import dwitracts.plot as plot
+
+# Initialize a DwiTract project
+config_file = 'project_full/config_tracts_dmn.json'
+
+with open(config_file, 'r') as myfile:
+    params = json.loads(myfile.read())
+
+my_dwi = DwiTracts( params )
+
+assert my_dwi.initialize()
+```
+
+The call to `initialize()` will attempt to set up all relevant information in the object, including input and output directories, subject lists, and ROI pairings. Any output directories that do not exist will be created. If output has already been generated, this method will update itself to reflect this. It will return False, and thus result in an AssertionError, if issues are encountered.
+
+### 2. Bidirectional Average Distributions
+
+Once initialized, average streamline probabilities (across all subjects) can be computed between each ROI pair, in each direction:
+
+```
+# Compute bidirectional average distributions for each tract ([AB + BA] / 2)
+
+assert my_dwi.compute_bidirectional_averages( verbose=True, clobber=True, debug=True )
+
+```
+These unidirectional averages are converted to bidirectional in two ways: (1) binarize the streamline counts by some threshold and count the subjects where voxel=1 for both directions, or (2) average the minimal streamline count for both directions. The output of this function is written to the "average" subfolder.
+
+
+
+
 ## Statistical Analysis
 
 
