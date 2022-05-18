@@ -403,13 +403,14 @@ python preprocess/run_bedpostx_subjects.py project/config_preprocess.json postpr
 ```
 **ProbtrackX step** (CPU or GPU):
 
-10. Wait for all jobs to finish (for SLURM, use [squeue](https://slurm.schedmd.com/squeue.html))
-11. Run [run_probtrackx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_probtrackx_subjects.py), passing the configuration file as an argument:
+10. Set up the parameters in [probtrackx_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/probtrackx_job.sh) to specify the queue, walltime, memory, etc. You may want to consult your sysadmin for advice on this.
+11. Wait for all jobs to finish (for SLURM, use [squeue](https://slurm.schedmd.com/squeue.html))
+12. Run [run_probtrackx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_probtrackx_subjects.py), passing the configuration file as an argument:
 
 ```
 python preprocess/run_probtrackx_subjects.py project/config_preprocess_{network}.json
 ```
-12. Repeat for additional networks
+13. Repeat for additional networks
 
 
 ## Tract determination
