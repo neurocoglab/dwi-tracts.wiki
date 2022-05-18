@@ -153,6 +153,34 @@ ROIs to be included for a specific run (i.e., network) must be provided as a tex
 
 ## Preprocessing
 
+Preprocessing scripts generate output in a folder specified by "`preproc.general.root_dir`/`preproc.general.deriv_dir`". This output is subject-first. The folder structure looks like this:
+
+```
+root_dir/
+ ├── converted/                
+ ├── derived/
+ │    ├── sub0001/
+ │    │    ├── smri/
+ │    │    ├── dwi/
+ │    │         ├── bedpostX/
+ │    │         │    └── {files}
+ │    │         ├── probtrackX/
+ │    │         │    ├── network1/
+ │    │         │    │     ├── roi1
+ │    │         │    │          └── {files}
+ │    │         │    │     ├── roi2
+ │    │         │    │          └── {files}
+ │    │         │    ├── network2/
+ │    │         │    
+ │    │         ├── reg3G
+ │    │         │    └── {files}
+ │    │         └── {files}
+ │    ├── sub0002/
+ │
+ ├── original/
+ ├── metadata/
+```
+
 ## Tract Determination
 
 ## Statistical Analysis
