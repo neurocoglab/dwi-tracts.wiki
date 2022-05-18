@@ -351,7 +351,7 @@ python preprocess/run_bedpostx_subjects.py project/config_preprocess.json
 ```
 python preprocess/run_probtrackx_subjects.py project/config_preprocess_{network}.json
 ```
-6. Repeat for additional networks
+6. Repeat (5) for any additional networks
 
 ### Remote
 
@@ -410,8 +410,7 @@ python preprocess/run_bedpostx_subjects.py project/config_preprocess.json postpr
 ```
 python preprocess/run_probtrackx_subjects.py project/config_preprocess_{network}.json
 ```
-13. Repeat for additional networks
-
+13. Repeat (12) for any additional networks
 
 ## Tract determination
 
