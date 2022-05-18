@@ -426,7 +426,7 @@ The steps will be elaborated below:
 
 Tract determination steps are running via a Python class called `DwiTracts`, which is instantiated with a set of parameters loaded from a JSON configuration file:
 
-```
+```python
 import json
 from dwitracts.main import DwiTracts
 import dwitracts.plot as plot
@@ -448,7 +448,7 @@ The call to `initialize()` will attempt to set up all relevant information in th
 
 Once initialized, average streamline probabilities (across all subjects) can be computed between each ROI pair, in each direction:
 
-```
+```python
 # Compute bidirectional average distributions for each tract ([AB + BA] / 2)
 
 assert my_dwi.compute_bidirectional_averages( verbose=True, clobber=True, debug=True )
@@ -456,7 +456,36 @@ assert my_dwi.compute_bidirectional_averages( verbose=True, clobber=True, debug=
 ```
 These unidirectional averages are converted to bidirectional in two ways: (1) binarize the streamline counts by some threshold and count the subjects where voxel=1 for both directions, or (2) average the minimal streamline count for both directions. The output of this function is written to the "average" subfolder.
 
+### 3. Tract Distances
 
+Discrete tract distances are estimated starting at a seed ROI A and ending at a target ROI B, using a flood-fill approach. Voxels neighbouring A are assigned a value of 1, voxels neighbouring these are assigned 2, and so on. This is done in both directions.
+
+```python
+# Compute tract distances (A->B and B->A) for each tract
+
+assert my_dwi.compute_tract_distances( verbose=True, clobber=True, debug=True )
+```
+
+### 4. Tract estimation
+
+The next step generates 3D polylines estimating the "core" trajectory of a tract AB. Starting at distance 1, the voxel with maximal average streamline count is identified and its center point becomes the first vertex of the polyline. This is iterated across distances, subject to distance and angle constraints to prevent unrealistic trajectories. Polylines are generated in both directions (A→B and B→A).
+
+These unidirectional polylines are used to generate an uncertainty field (Φ), which is an anisotropic Gaussian projected from each polyline segment. Finally, Φ is multiplied with the streamline average to obtain a "final" unidirectional tract estimate. 
+
+This is all accomplished with the following command:
+
+```python
+# Generate core polylines, gaussian uncertainty fields, and unidirectional tract estimates 
+
+assert my_dwi.estimate_unidirectional_tracts( verbose=True, clobber=True, debug=True )
+```
+These unidirectional estimates are used to generate bidirectional ones, using a union operation:
+
+```python
+# Generate bidirectional tract estimates 
+
+assert my_dwi.estimate_bidirectional_tracts( verbose=True, clobber=True )
+```
 
 
 ## Statistical Analysis
