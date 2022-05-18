@@ -251,7 +251,7 @@ tracts_dir/
  │     ├── stats_tsa.csv
  │     ├── subjects_avr_{network}.list
  │     └── {other files?}
- ├── network1/
+ ├── network2/
 
 ```
 Files contained in each subject directory are:
@@ -306,9 +306,11 @@ root_dir/
  │    │              ├── probtrackX/
  │    │              ├── reg3G/
  │    │              ├── regress_dwi/
- │    │              │    └── {network}
- │    │              │          ├── betas_mni_{roi1}_{roi2}.nii.gz
- │    │              │          └── betas_mni_sm_{k}um_{roi1}_{roi2}.nii.gz
+ │    │              │    └── network1
+ │    │              │    │     ├── betas_mni_{roi1}_{roi2}.nii.gz
+ │    │              │    │     └── betas_mni_sm_{k}um_{roi1}_{roi2}.nii.gz
+ │    │              │    ├── network2
+ │    │              │
  │    │              └── {files}
  │    │
  │    ├── sub0002/
