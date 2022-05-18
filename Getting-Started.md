@@ -182,19 +182,19 @@ root_dir/
 ```
 Files contained in each subject directory are:
 
-1. **dwi**
+1. **dwi/**
     * Brain extracted (bet) images
     * DTI images (output of dtifit), with prefix "dti_"
     * eddy.ecclog, the log produced by eddy_correct
-2. **dwi/bedpostX**
+2. **dwi/bedpostX/**
     * nodif_brain.nii.gz, a merged image with all B0 acquisitions from the input diffusion-weighted image, after brain extraction
     * nodif_brain_mask.nii.gz, a binarized mask for the same
     * Copies of the bvecs and bvals files
     * BedpostX output files (details [here](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide#BEDPOSTX))
-3. **dwi/probtrackX/{network_name}/{roi}**
+3. **dwi/probtrackX/{network_name}/{roi}/**
     * NOTE: The network name is specified by `preproc.probtrackx.network_name`. There will be one subdirectory for each call to "run_probtrackx.py", with different "networks" or sets of ROIs. Within in network subdirectory, there will be N subdirectories, where N is the number of ROIs in the network.
     * ProbtrackX output files corresponding to a run with this ROI as seed, and all others as targets (details [here](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide#ProbtrackX_outputs))
-4. **reg3G**
+4. **reg3G/**
     * FA_lin2Mean3G.mat, the affine transform produced by FLIRT, for the linear registration of this subject's fractional anisotropy (FA) image from native to ICBM152 space
     * FA_lin2Mean3G.nii.gz, the subject's FA image in ICBM152 space (linear registration with FLIRT)
     * FA_nlin2Mean3G.nii.gz, the subject's FA image in ICBM152 space (nonlinear registration with FNIRT)
