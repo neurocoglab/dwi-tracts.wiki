@@ -424,7 +424,7 @@ The steps, which must be run sequentially, are elaborated below:
 
 ### 1. Initialization
 
-Tract determination steps are running via a Python class called `DwiTracts`, which is instantiated with a set of parameters loaded from a JSON configuration file:
+Tract determination steps are run via a Python class called `DwiTracts`, which is instantiated with a set of parameters loaded from a JSON configuration file:
 
 ```python
 import json
