@@ -268,13 +268,13 @@ Files contained in each subject directory are:
 5. **figures/**
     * Various PNG or SVG images containing figures produced by the tract generation process; e.g., TSA distribution histograms
 6. **final/**
-    * tract_final*.nii.gz, the final tract, for each ROI pair, generated as the product of the uncertainty field Phi (Φ) with the average bidirectional distribution
+    * tract_final*.nii.gz, the final tract (P_ab-tract), for each ROI pair, generated as the product of the uncertainty field Phi (Φ) with the average bidirectional distribution
     * tract_final_norm*.nii.gz, the same but normalized to [0,1] at each discrete distance along the tract
 7. **final.failed/**
     * Same as (6) but for tracts that have failed
 8. **gaussians/**
     * gauss_max*ab.nii.gz, Gaussian uncertainty field Phi (Φ), for each ROI pair (direction A→B) generated from core polylines
-    * gauss_max*ba.nii.gz, Gaussian uncertainty field Phi (Φ), for each ROI pair (direction B→A) generated from core polylines
+    * gauss_max*ba.nii.gz, same, but for direction B→A
 9. **gaussians.failed/**
     * Same as (8) but for tracts that have failed
 10. **log/**
