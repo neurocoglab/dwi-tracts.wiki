@@ -562,5 +562,8 @@ for threshold in [0.1,0.3,0.5]:
 
 ## Statistical Analysis
 
+As far tract determination, statistical analysis steps are performed in the Python environment. They are available as an [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [GLM Analysis.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/GLM%20Analysis.ipynb).
+
+
 
 
