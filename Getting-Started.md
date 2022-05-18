@@ -160,7 +160,6 @@ root_dir/
  ├── converted/                
  ├── derived/
  │    ├── sub0001/
- │    │    ├── smri/
  │    │    ├── dwi/
  │    │         ├── bedpostX/
  │    │         │    └── {files}
