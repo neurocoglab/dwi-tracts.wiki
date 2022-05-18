@@ -418,9 +418,9 @@ python preprocess/run_probtrackx_subjects.py project/config_preprocess_{network}
 
 ## Tract determination
 
-Tract determination steps are performed in the Python environment. These steps are available as an [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [Compute Tract Metrics.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/Compute%20Tract%20Metrics.ipynb), that can be edited and executed in a browser window. These steps can also be run from a Python console, or embedded in a script.
+Tract determination steps are performed in the Python environment. They are available as an [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [Compute Tract Metrics.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/Compute%20Tract%20Metrics.ipynb), that can be edited and executed in a browser window. These steps can also be run from a Python console, or embedded in a script.
 
-The steps will be elaborated below:
+The steps, which must be run sequentially, are elaborated below:
 
 ### 1. Initialization
 
@@ -487,6 +487,78 @@ These unidirectional estimates are used to generate bidirectional ones, using a 
 assert my_dwi.estimate_bidirectional_tracts( verbose=True, clobber=True )
 ```
 
+### 5. Pass/Fail Graph
+
+This [optional] command creates a Pajek-format graph with edge weights 0 for failed tracts and 1 for successful ones:
+
+```python
+# Create a pass/fail Pajek graph
+
+assert my_dwi.tracts_to_pajek( verbose=True, clobber=True )
+```
+
+### 6. Average Streamline Orientation
+
+This step computes the "average" orientation, across subjects, of streamlines traversing a tract. This step is critical for the subsequent estimate of tract-specific anisotropy (TSA). It uses the inverse warp field and linear transforms from the proprocessing steps, to warp streamline orientation vectors from native to ICBM152 space, where they can be averaged.
+
+```python
+# Compute voxel-wise average streamline orientations for each tract
+
+assert my_dwi.compute_average_orientations( verbose=True, clobber=True )
+```
+
+### 7. Tract-Specific Anisotropy (TSA)
+
+Finally, TSA values can be estimated by regressing the diffusion evidence for each subject against the average streamline orientations computed in the previous step. This yields subject-wise TSA estimates.
+
+```python
+# Compute tract-specific anisotropy
+
+assert my_dwi.compute_tsa( verbose=True, clobber=True )
+```
+
+### 8. Mean TSA
+
+This [optional] step averages TSA across subjects and produces a mean TSA image, in ICBM152 space.
+
+```python
+# Generate average TSA images for each tract
+
+assert my_dwi.generate_mean_tsa_images( verbose=True )
+```
+
+### 9. TSA Histograms
+
+Finally, TSA histogram plots, for three different tract thresholds, can be generated using the following set of commands:
+
+```python
+# Plot TSA histograms
+params_plot = {}
+params_plot['axis_font'] = 18
+params_plot['ticklabel_font'] = 12
+params_plot['title_font'] = 18
+params_plot['show_labels'] = False
+params_plot['show_title'] = False
+params_plot['dimensions_tracts'] = (50,40)
+params_plot['dimensions_all'] = (50,40)
+params_plot['dpi_tracts'] = 150
+params_plot['dpi_all'] = 300
+params_plot['num_bins'] = 20
+params_plot['kde'] = True
+params_plot['stat'] = 'density'
+params_plot['xlim'] = [-0.25, 0.75]
+params_plot['xticks'] = [-0.25, 0.0, 0.25, 0.50, 0.75]
+params_plot['color'] = '#2b3ad1'  # blue
+
+tract_names = None
+
+for threshold in [0.1,0.3,0.5]:
+    stats = plot.plot_tsa_histograms( params_plot, my_dwi, tract_names=tract_names, threshold=threshold, \
+                                      verbose=True, clobber=True )
+
+    # Save TSA stats to CSV file
+    stats.to_csv('{0}/stats_tsa_{1:02d}.csv'.format(my_dwi.tracts_dir, round(threshold*100)))
+```
 
 ## Statistical Analysis
 
