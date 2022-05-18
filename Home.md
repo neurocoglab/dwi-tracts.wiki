@@ -363,7 +363,7 @@ Ensure that your compute cluster has the following installed (you may need to lo
 And the following uploaded:
 
 * The dwi-tracts repository, including configuration files
-* The source DWI data, organized as above
+* The relevant input data, as described above
 
 The steps are as follows (depending on whether you are running on a CPU or GPU cluster):
 
