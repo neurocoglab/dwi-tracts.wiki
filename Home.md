@@ -442,7 +442,7 @@ my_dwi = DwiTracts( params )
 assert my_dwi.initialize()
 ```
 
-The call to `initialize()` will attempt to set up all relevant information in the object, including input and output directories, subject lists, and ROI pairings. Any output directories that do not exist will be created. If output has already been generated, this method will update itself to reflect this. It will return False, and thus result in an AssertionError, if issues are encountered.
+The call to `initialize()` will attempt to set up all relevant information in the object, including input and output directories, subject lists, and ROI pairings. Any output directories that do not exist will be created. If output has already been generated, this method will update itself to reflect this. It will return False, and thus result in an `AssertionError`, if issues are encountered.
 
 ### 2. Bidirectional Average Distributions
 
@@ -465,6 +465,7 @@ Discrete tract distances are estimated starting at a seed ROI A and ending at a 
 
 assert my_dwi.compute_tract_distances( verbose=True, clobber=True, debug=True )
 ```
+The output of this function is written to the "dist" subfolder.
 
 ### 4. Tract estimation
 
@@ -486,6 +487,7 @@ These unidirectional estimates are used to generate bidirectional ones, using a 
 
 assert my_dwi.estimate_bidirectional_tracts( verbose=True, clobber=True )
 ```
+The output of these functions is written to the "polylines", "gaussians", and "final" subfolders.
 
 ### 5. Pass/Fail Graph
 
@@ -506,6 +508,7 @@ This step computes the "average" orientation, across subjects, of streamlines tr
 
 assert my_dwi.compute_average_orientations( verbose=True, clobber=True )
 ```
+The output of this function is written to the "avrdir" subfolder.
 
 ### 7. Tract-Specific Anisotropy (TSA)
 
@@ -516,6 +519,7 @@ Finally, TSA values can be estimated by regressing the diffusion evidence for ea
 
 assert my_dwi.compute_tsa( verbose=True, clobber=True )
 ```
+The output of this function is written to the "regress_dwi" subfolder, individually for each subject.
 
 ### 8. Mean TSA
 
@@ -526,6 +530,7 @@ This [optional] step averages TSA across subjects and produces a mean TSA image,
 
 assert my_dwi.generate_mean_tsa_images( verbose=True )
 ```
+The output of this function is written to the "tsa_avr" subfolder.
 
 ### 9. TSA Histograms
 
