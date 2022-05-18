@@ -291,7 +291,35 @@ Files contained in each subject directory are:
 
 ### Subject Output
 
-TSA values are generated per subject. Subject-wise output 
+TSA values are generated per subject. Subject-wise output will be written to the preprocessing output folder, under an additional subdirectory called "regress_dwi".
+
+The folder structure looks like this:
+
+```
+root_dir/
+ ├── converted/                
+ ├── derived/
+ │    ├── sub0001/
+ │    │    ├── session?
+ │    │         ├── dwi/
+ │    │              ├── bedpostX/
+ │    │              ├── probtrackX/
+ │    │              ├── reg3G/
+ │    │              ├── regress_dwi/
+ │    │              │    └── {network}
+ │    │              │          ├── betas_mni_{roi1}_{roi2}.nii.gz
+ │    │              │          └── betas_mni_sm_{k}um_{roi1}_{roi2}.nii.gz
+ │    │              └── {files}
+ │    │
+ │    ├── sub0002/
+ │
+ ├── original/
+ ├── metadata/
+```
+These files are:
+
+1. betas_mni*.nii.gz, vertex-wise TSA values for this subject
+2. betas_mni_sm_{k}um*.nii.gz, vertex-wise TSA values for this subject, smoothed with a k μm kernel
 
 ## Statistical Analysis
 
