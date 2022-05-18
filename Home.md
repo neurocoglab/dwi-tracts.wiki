@@ -370,7 +370,7 @@ The steps are as follows (depending on whether you are running on a CPU or GPU c
 To run via a **CPU queue** (single pass):
 
 3. Set up the parameters in [bedpostx_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_job.sh) to specify the queue, walltime, memory, etc. You may want to consult your sysadmin for advice on this.
-4. Start an SSH session and cd to the main repository directory
+4. Start an [SSH](https://en.wikipedia.org/wiki/Secure_Shell) session and cd to the main repository directory
 5. Run [run_bedpostx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_subjects.py):
 
 ```
