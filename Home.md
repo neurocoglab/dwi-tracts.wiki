@@ -333,6 +333,8 @@ These files are:
 
 Preprocessing can be run locally or remotely on a compute cluster (recommended for large datasets). The following assumes that the data organization and configuration files are properly set as explained above. Preprocessing requires a Linux-based OS and an installation of [FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation) version 6+. A Python 3 installation is also required ([Anaconda](https://www.anaconda.com/products/distribution) is recommended for the next steps).
 
+Note that the BedpostX preprocessing step only needs to be run once. The ProbtrackX step can be run multiple times, once for each network you want to look at. As such, you can create multiple configuration files, one for each network.
+
 ### Local
 
 1. Set `preproc.scheduler.submit` = false
@@ -347,8 +349,9 @@ python preprocess/run_bedpostx_subjects.py project/config_preprocess.json
 5. Run [run_probtrackx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_probtrackx_subjects.py), passing the preprocessing configuration file as an argument:
 
 ```
-python preprocess/run_bedpostx_subjects.py project/config_preprocess.json
+python preprocess/run_probtrackx_subjects.py project/config_preprocess_{network}.json
 ```
+6. Repeat for additional networks
 
 ### Remote
 
@@ -367,7 +370,7 @@ The steps are as follows (depending on whether you are running on a CPU or GPU c
 1. Set `preproc.scheduler.submit` = true
 2. Set `preproc.scheduler.command` to the job submission command for your scheduler (this is "sbatch" for [SLURM](https://slurm.schedmd.com/sbatch.html))
 
-To run via a **CPU queue** (single pass):
+**BedpostX steps**: via a **CPU queue** (single pass):
 
 3. Set up the parameters in [bedpostx_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_job.sh) to specify the queue, walltime, memory, etc. You may want to consult your sysadmin for advice on this.
 4. Start an [SSH](https://en.wikipedia.org/wiki/Secure_Shell) session and cd to the main repository directory
@@ -377,7 +380,7 @@ To run via a **CPU queue** (single pass):
 python preprocess/run_bedpostx_subjects.py project/config_preprocess.json
 ```
 
-To run via a **GPU queue** (three passes):
+**BedpostX steps**: via a **GPU queue** (three passes):
 
 3. Set up the parameters in [bedpostx_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_preproc_job.sh), [bedpostx_gpu_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_gpu_job.sh), [bedpostx_postproc_job.sh](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/bedpostx_postproc_job.sh) to specify the queue, walltime, memory, etc. You may want to consult your sysadmin for advice on this.
 4. Start an SSH session and cd to the main repository directory
@@ -392,13 +395,21 @@ python preprocess/run_bedpostx_subjects.py project/config_preprocess.json prepro
 ```
 python preprocess/run_bedpostx_subjects.py project/config_preprocess.json gpu
 ```
-6. Wait for all jobs to finish (for SLURM, use [squeue](https://slurm.schedmd.com/squeue.html))
-7. Run [run_bedpostx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_subjects.py), passing the configuration file and "postproc" as arguments (third pass):
+8. Wait for all jobs to finish (for SLURM, use [squeue](https://slurm.schedmd.com/squeue.html))
+9. Run [run_bedpostx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_subjects.py), passing the configuration file and "postproc" as arguments (third pass):
 
 ```
 python preprocess/run_bedpostx_subjects.py project/config_preprocess.json postproc
 ```
+**ProbtrackX step** (CPU or GPU):
 
+10. Wait for all jobs to finish (for SLURM, use [squeue](https://slurm.schedmd.com/squeue.html))
+11. Run [run_probtrackx_subjects.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_probtrackx_subjects.py), passing the configuration file as an argument:
+
+```
+python preprocess/run_probtrackx_subjects.py project/config_preprocess_{network}.json
+```
+12. Repeat for additional networks
 
 
 ## Tract determination
