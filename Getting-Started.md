@@ -165,9 +165,9 @@ root_dir/
  │    │         │    └── {files}
  │    │         ├── probtrackX/
  │    │         │    ├── network1/
- │    │         │    │     ├── roi1
+ │    │         │    │     ├── roi1/
  │    │         │    │          └── {files}
- │    │         │    │     ├── roi2
+ │    │         │    │     ├── roi2/
  │    │         │    │          └── {files}
  │    │         │    ├── network2/
  │    │         │    
