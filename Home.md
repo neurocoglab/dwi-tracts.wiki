@@ -291,7 +291,7 @@ Files contained in each subject directory are:
 
 ### Subject Output
 
-TSA values are generated per subject. Subject-wise output will be written to the preprocessing output folder, under an additional subdirectory called "regress_dwi".
+TSA values are generated per subject. Subject-wise output will be written to the preprocessing output folder `preproc.general.root_dir`/`preproc.general.deriv_dir`, under an additional subdirectory called "regress_dwi".
 
 The folder structure looks like this:
 
