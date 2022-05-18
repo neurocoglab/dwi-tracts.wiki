@@ -432,7 +432,7 @@ from dwitracts.main import DwiTracts
 import dwitracts.plot as plot
 
 # Initialize a DwiTract project
-config_file = 'project_full/config_tracts_dmn.json'
+config_file = 'project/config_tracts.json'
 
 with open(config_file, 'r') as myfile:
     params = json.loads(myfile.read())
