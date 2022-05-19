@@ -6,18 +6,18 @@ The parameters for preprocessing steps are detailed below. These must be specifi
 | --- | --- | --- | --- |
 |`fsl_bin` | .. | .. | .. |
 |`root_dir` | .. | .. | .. |
-|`raw_dir` | .. | .. | .. |
-|`deriv_dir` | .. | .. | .. |
-|`convert_dir` | .. | .. | .. |
-|`dir_format` | .. | .. | .. |
-|`flags_dir` | .. | .. | .. |
+|`raw_dir` | .. | .. | original |
+|`deriv_dir` | .. | .. | derived/dwi |
+|`convert_dir` | .. | .. | converted/dwi |
+|`dir_format` | .. | .. | subject_first |
+|`flags_dir` | .. | .. | flags |
 |`prefix` | .. | .. | .. |
 |`session` | .. | .. | .. |
 |`subjects_file` | .. | .. | .. |
-|`clobber` | .. | .. | .. |
-|`dryrun` | .. | .. | .. |
-|`verbose` | .. | .. | .. |
-|`temp_dir` | .. | .. | .. |
+|`clobber` | .. | .. | false |
+|`dryrun` | .. | .. | false |
+|`verbose` | .. | .. | true|
+|`temp_dir` | .. | .. | /tmp/ |
 
 ## bedpostx
 
