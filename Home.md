@@ -418,7 +418,7 @@ python preprocess/run_probtrackx_subjects.py project/config_preprocess_{network}
 
 ## Tract determination
 
-Tract determination steps are performed in the Python environment. They are available as an [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [Compute Tract Metrics.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/Compute%20Tract%20Metrics.ipynb), that can be edited and executed in a browser window. These steps can also be run from a Python console, or embedded in a script.
+Tract determination steps are performed in the Python environment. They are available as a [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [Compute Tract Metrics.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/Compute%20Tract%20Metrics.ipynb), that can be edited and executed in a browser window. These steps can also be run from a Python console, or embedded in a script.
 
 The steps, which must be run sequentially, are elaborated below:
 
@@ -567,7 +567,7 @@ for threshold in [0.1,0.3,0.5]:
 
 ## Statistical Analysis
 
-As far tract determination, statistical analysis steps are performed in the Python environment. They are available as an [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [GLM Analysis.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/GLM%20Analysis.ipynb).
+As for tract determination, statistical analysis steps are performed in the Python environment. They are available as a [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [GLM Analysis.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/GLM%20Analysis.ipynb).
 
 
 
