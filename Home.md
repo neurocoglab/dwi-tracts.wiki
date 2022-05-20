@@ -52,12 +52,12 @@ Detailed description [here](config-tracts).
 
 A skeleton preprocessing configuration file is provided [here](https://github.com/neurocoglab/dwi-tracts/blob/master/project/config_tracts.json). It has six components:
 
-* **general**: These are parameters specifying general properties, such as file I/O paths and execution behaviour.
-* **average_tracts**: These parameters control the tract averaging step in tract determination
+* **general**: These are parameters specifying general properties, such as file I/O paths and execution behaviour
+* **average_tracts**: These parameters control the tract averaging step
 * **gaussians**: These parameters control generation of the spatial uncertainty field (Phi, or <img src="https://render.githubusercontent.com/render/math?math=%5CPhi" />, in the original article)
 * **average_directions**: These parameters control the estimation of average streamline orientations
-* **tract_metrics**: These parameters control the estimation of tract metrics, such as FA.
-* **dwi_regressions**: These parameters specify estimation of the TSA metric.
+* **tract_metrics**: These parameters control the estimation of tract metrics, such as FA
+* **dwi_regressions**: These parameters specify estimation of the TSA metric
 
 ## Statistical Analysis
 
@@ -197,7 +197,7 @@ Files contained in each subject directory are:
     * Copies of the bvecs and bvals files
     * BedpostX output files (details [here](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide#BEDPOSTX))
 3. **dwi/probtrackX/{network_name}/{roi}/**
-    * NOTE: The network name is specified by `preproc.probtrackx.network_name`. There will be one subdirectory for each call to "run_probtrackx.py", with different "networks" or sets of ROIs. Within in network subdirectory, there will be N subdirectories, where N is the number of ROIs in the network.
+    * NOTE: The network name is specified by `preproc.probtrackx.network_name`. There will be one subdirectory for each call to "run_probtrackx.py", with different "networks" or sets of ROIs. Within in network subdirectory, there will be N subdirectories, where N is the number of ROIs in the network
     * ProbtrackX output files corresponding to a run with this ROI as seed, and all others as targets (details [here](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide#ProbtrackX_outputs))
 4. **reg3G/**
     * FA_lin2Mean3G.mat, the affine transform produced by FLIRT, for the linear registration of this subject's fractional anisotropy (FA) image from native to ICBM152 space
@@ -258,12 +258,12 @@ tracts_dir/
 ```
 Files contained in each subject directory are:
 1. **average/**
-    * avr_bin*.nii.gz, streamline counts for each ROI pair, averaged across participants by (1) binarizing with a threshold and (2) obtaining the proportion of subjects where each voxel value is > 1.
+    * avr_bin*.nii.gz, streamline counts for each ROI pair, averaged across participants by (1) binarizing with a threshold and (2) obtaining the proportion of subjects where each voxel value is > 1
     * avr_min*.nii.gz, streamline counts for each ROI pair, averaged across participants by taking the minimum across the two directions A→B and B→A.
 2. **avrdir/**
     * avrdir*.nii.gz, 4D image files for eaxch ROI pair, where each voxel contains the average streamline orientation across all subjects (constrained to be in the positive direction)
 3. **debug/**
-    * Miscellaneous output used for debugging, where `tracts.general.debug` is set to true.
+    * Miscellaneous output used for debugging, where `tracts.general.debug` is set to true
 4. **dist/**
     * tract_dist*.nii.gz, discrete tract distance estimates for each ROI pair (unidirectional tract), generated using a flood-fill approach
     * tract_dist_bidir*.nii.gz, discrete tract distance estimates for each ROI pair (bidirectional tract, direction A→B), generated using a flood-fill approach
@@ -284,10 +284,10 @@ Files contained in each subject directory are:
     * success, count of successful tracts for each ROI pair, and each run
     * violations, count of constraint violations for each ROI pair, and each run
 11. **polylines/**
-    * maxes_*_sm{k}.poly3d, core polylines generated for each ROI pair, with spatial smoothing across k vertices. This file is in native [ModelGUI](http://www.modelgui.org/) format.
+    * maxes_*_sm{k}.poly3d, core polylines generated for each ROI pair, with spatial smoothing across k vertices. This file is in native [ModelGUI](http://www.modelgui.org/) format
 12. **tsa_avr/**
-    * tsa_avr*.nii.gz, tract-specific anisotropy (TSA), averaged across all participants.
-13. pass_fail.net, [Pajek](http://mrvar.fdv.uni-lj.si/pajek/)-format graph file (can be opened in ModelGUI) with edges weighted by whether they passed (1) or failed (0).
+    * tsa_avr*.nii.gz, tract-specific anisotropy (TSA), averaged across all subjects
+13. pass_fail.net, [Pajek](http://mrvar.fdv.uni-lj.si/pajek/)-format graph file (can be opened in ModelGUI) with edges weighted by whether they passed (1) or failed (0)
 14. stats_tsa.csv, summary statistics (mean, standard deviation) of TSA for each ROI pair, across all subjects
 15. subjects_avr_{network}.list, list of subject IDs for subjects used in tract determination
 
