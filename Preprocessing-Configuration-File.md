@@ -40,20 +40,20 @@ The parameters for preprocessing steps are detailed below. These must be specifi
 
 | Parameter | Applies To | Description | Default Value |
 | --- | --- | --- | --- |
-|`roi_dir` | probtrackx | Directory containing ROI mask files in NIFTI format |  |
-|`roi_list` | probtrackx | File listing or ROIs to process, as a text file with one name per line (no paths or extensions). Path must be absolute or relative to the current directory. ROI files must be contained in `roi_dir` |  |
-|`network_name` | probtrackx | Name for this set of ROIs |  |
-|`distthresh` | probtrackx | Parameter for probtrackx; defines a lower threshold on total streamline length (mm) | 5.0 |
-|`sampvox` | probtrackx | Parameter for probtrackx; samples random points within a sphere with radius x mm from the center of the seed voxels | 2 |
-|`nsteps` | probtrackx | Parameter for probtrackx; defines the number of steps per streamline | 2000 |
-|`cthr` | probtrackx | Parameter for probtrackx; defines the curvature threshold | 0.2 |
-|`steplength` | probtrackx | Parameter for probtrackx; defines the step length for streamline generation (mm) | 0.5 |
-|`nsamples` | probtrackx | Parameter for probtrackx; defines the number of streamlines to generate per seed voxel | 8000 |
-|`fibthresh` | probtrackx | Parameter for probtrackx; determines the volume fraction before subsidary (i.e., crossing) fibre orientations are considered | 0.01 |
+|`roi_dir` | probtrackx2 | Directory containing ROI mask files in NIFTI format |  |
+|`roi_list` | probtrackx2 | File listing or ROIs to process, as a text file with one name per line (no paths or extensions). Path must be absolute or relative to the current directory. ROI files must be contained in `roi_dir` |  |
+|`network_name` | probtrackx2 | Name for this set of ROIs |  |
+|`distthresh` | probtrackx2 | Probtrackx parameter: defines a lower threshold on total streamline length (mm) | 5.0 |
+|`sampvox` | probtrackx2 | Probtrackx parameter: samples random points within a sphere with radius x mm from the center of the seed voxels | 2 |
+|`nsteps` | probtrackx2 | Probtrackx parameter: defines the number of steps per streamline | 2000 |
+|`cthr` | probtrackx2 | Probtrackx parameter: defines the curvature threshold | 0.2 |
+|`steplength` | probtrackx2 | Probtrackx parameter: defines the step length for streamline generation (mm) | 0.5 |
+|`nsamples` | probtrackx2 | Probtrackx parameter: defines the number of streamlines to generate per seed voxel | 8000 |
+|`fibthresh` | probtrackx2 | Probtrackx parameter: determines the volume fraction before subsidary (i.e., crossing) fibre orientations are considered | 0.01 |
 
 ## scheduler
   
 | Parameter | Applies To | Description | Default Value |
 | --- | --- | --- | --- |
-|`submit` | .. | .. | true |
-|`command` | .. | .. | sbatch |
+|`submit` | scheduler | Whether to submit bedpostx and probtrackx calls as parallel jobs on a scheduler (`submit`=true) or run them locally, in series (`submit`=false) | true |
+|`command` | scheduler | Shell command to submit jobs to the scheduler (this will depend on the specific scheduler you have running) | sbatch |
