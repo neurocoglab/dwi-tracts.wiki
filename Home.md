@@ -54,7 +54,7 @@ A skeleton preprocessing configuration file is provided [here](https://github.co
 
 * **general**: These are parameters specifying general properties, such as file I/O paths and execution behaviour.
 * **average_tracts**: These parameters control the tract averaging step in tract determination
-* **gaussians**: These parameters control generation of the spatial uncertainty field (Phi, or $\Phi$, in the original article)
+* **gaussians**: These parameters control generation of the spatial uncertainty field (Phi, or <img src="https://render.githubusercontent.com/render/math?math=%5CPhi" />, in the original article)
 * **average_directions**: These parameters control the estimation of average streamline orientations
 * **tract_metrics**: These parameters control the estimation of tract metrics, such as FA.
 * **dwi_regressions**: These parameters specify estimation of the TSA metric.
