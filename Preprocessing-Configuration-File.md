@@ -11,31 +11,30 @@ The parameters for preprocessing steps are detailed below. These must be specifi
 |`convert_dir` | Various | Path to NIFTI-format data, relative to `root_dir`; this will be the directory containing your input data | converted/dwi |
 |`dir_format` | Various | Indicates whether data are organized subject > modality (subject_first) or modality > subject (modality_first) | subject_first |
 |`flags_dir` | Various | Path where completion flag files are to be written, relative to `root_dir` | flags |
-|`prefix` | Various | Prefix string (can be empty) to prepend to subject IDs when determining paths to data |  |
+|`prefix` | Input | Prefix string (can be empty) to prepend to subject IDs when determining paths to data |  |
 |`session` | Various | Session identifier string (can be empty); if defined, an extra session folder will be added to input/output paths |  |
-|`subjects_file` | .. | .. |  |
-|`clobber` | .. | .. | false |
-|`dryrun` | .. | .. | false |
-|`verbose` | .. | .. | true|
-|`temp_dir` | .. | .. | /tmp/ |
+|`subjects_file` | Input | Path (absolute or relative to current directory) to the list of subjects to be processed. This can be all subjects in the input directory, or a subset of them | project/subjects.list |
+|`clobber` | Output | Whether to overwrite existing output or skip processing for files that have already been generated | false |
+|`dryrun` | Output | If true, processing step will proceed without actually producing output. Useful to validate configuration | false |
+|`verbose` | Various | If true, prints lots of messages to the console; if false, processing steps will proceed silently | true|
+|`temp_dir` | Output | Where to write temporary data files, for steps that require this | /tmp/ |
 
 ## bedpostx
 
 | Parameter | Applies To | Description | Default Value |
 | --- | --- | --- | --- |
-|`dwi_suffix` | .. | .. | _dwi |
-|`anat_suffix` | .. | .. | _T1w |
-|`bval_suffix` | .. | .. | bval |
-|`bvec_suffix` | .. | .. | bvec |
-|`eddy_suffix` | .. | .. | eddy |
-|`eddy_reference` | .. | .. | 0 |
-|`bet_suffix` | .. | .. | bet |
-|`mni_suffix` | .. | .. | space-MNI152lin |
-|`mni_ref` | .. | .. | MNI152_${T1}_2mm |
-|`mean3g_ref` | .. | .. | Mean3G.nii.gz |
-|`mean3g_mask` | .. | .. | Mask.nii.gz |
-|`mean3g_config` | .. | .. | G3_FAnormalization.cnf |
-|`job_script` | .. | .. | bedpostx_job.sh |
+|`dwi_suffix` | Various | Suffix for file names related to DWI data | _dwi |
+|`anat_suffix` | Various | Suffix for file names related to anatomical T1w data | _T1w |
+|`bval_suffix` | Various | Suffix for b-values file | bval |
+|`bvec_suffix` | Various | Suffix for b-vectors file | bvec |
+|`eddy_suffix` | eddy_correct | Suffix for eddy corrected image  | eddy |
+|`eddy_reference` | eddy_correct | Volume number for the reference volume that will be used as a target to register all other volumes to | 0 |
+|`bet_suffix` | bet | Suffix for brain-extracted image | bet |
+|`mni_suffix` | flirt/fnirt | Suffix for images in MNI/ICMB152 transform | space-MNI152lin |
+|`mni_ref` | flirt/fnirt | Pattern to identify MNI/ICBM152 reference image | MNI152_${T1}_2mm |
+|`mean3g_ref` | flirt/fnirt | Mean FA template image, in MNI/ICBM152 space (contained in the "utils" folder)  | Mean3G.nii.gz |
+|`mean3g_mask` | flirt/fnirt | Brain mask for the FA template image, in MNI/ICBM152 space (contained in the "utils" folder) | Mask.nii.gz |
+|`mean3g_config` | flirt/fnirt | Configuration file for normalization from MNI/ICBM152 to native diffusion space (contained in the "utils" folder) | G3_FAnormalization.cnf |
 
 ## probtrackx
 
