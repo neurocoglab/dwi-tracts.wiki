@@ -55,5 +55,5 @@ The parameters for preprocessing steps are detailed below. These must be specifi
   
 | Parameter | Applies To | Description | Default Value |
 | --- | --- | --- | --- |
-|`submit` | scheduler | Whether to submit bedpostx and probtrackx calls as parallel jobs on a scheduler (`submit`=true) or run them locally, in series (`submit`=false) | true |
+|`submit` | scheduler | Whether to submit bedpostx and probtrackx calls as parallel jobs on a scheduler or run them in series | true |
 |`command` | scheduler | Shell command to submit jobs to the scheduler (this will depend on the specific scheduler you have running) | sbatch |
