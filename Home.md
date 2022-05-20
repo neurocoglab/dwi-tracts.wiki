@@ -19,7 +19,7 @@ The actions you need to take are:
 
 1. Copy the dwi-tracts repository to a new folder
 2. Ensure your input data are organized and named in a way that is expected by Step 1 above. This organization is specified below.
-3. Define your regions of interest (ROIs) as separate binarized NIFTI files, located in their own folder. 
+3. Define your regions of interest (ROIs) as separate binarized NIFTI files, located in their own folder
 4. Create a text file listing the names (without extensions) of these ROI files
 5. Specify the three JSON-format configuration files
 6. Run [run_bedpostx.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx.py); or, if you prefer the GPU version, run [bedpostx_preproc.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_preproc.py), [run_bedpostx_gpu.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_gpu.py), and [bedpostx_postproc.py](https://github.com/neurocoglab/dwi-tracts/blob/master/preprocess/run_bedpostx_postproc.py), sequentially
@@ -41,10 +41,10 @@ Detailed description [here](Preprocessing-Configuration-File).
 
 A skeleton preprocessing configuration file is provided [here](https://github.com/neurocoglab/dwi-tracts/blob/master/project/config_preprocess.json). It has four components:
 
-* **general**: These are general parameters, specifying file I/O paths, file naming components (e.g., `preproc.general.prefix` inserts the given text into the file name when loading input data), and runtime behaviour (e.g., `preproc.general.verbose` indicates that the scripts should write a lot of text to the console).
-* **bedpostx**: These are parameters that specify information critical for all preprocessing steps up to and including the bedpostx call.
-* **probtrackx**: These are parameters that specify information critical for the probtrackx step; many are parameters to be passed to the executable.
-* **scheduler**: These parameters specify whether/how to run scheduler jobs, typically on a [compute cluster](https://en.wikipedia.org/wiki/Computer_cluster).
+* **general**: These are general parameters, specifying file I/O paths, file naming components (e.g., `preproc.general.prefix` inserts the given text into the file name when loading input data), and runtime behaviour (e.g., `preproc.general.verbose` indicates that the scripts should write a lot of text to the console)
+* **bedpostx**: These are parameters that specify information critical for all preprocessing steps up to and including the bedpostx call
+* **probtrackx**: These are parameters that specify information critical for the probtrackx step; many are parameters to be passed to the executable
+* **scheduler**: These parameters specify whether/how to run scheduler jobs, typically on a [compute cluster](https://en.wikipedia.org/wiki/Computer_cluster)
 
 ## Tract Determination
 
