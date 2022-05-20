@@ -37,7 +37,7 @@ Specific files are described below. Parameters specified in these files are refe
 
 ## Preprocessing
 
-Detailed description [here](config-preprocessing).
+Detailed description [here](Preprocessing-Configuration-File).
 
 A skeleton preprocessing configuration file is provided [here](https://github.com/neurocoglab/dwi-tracts/blob/master/project/config_preprocess.json). It has four components:
 
