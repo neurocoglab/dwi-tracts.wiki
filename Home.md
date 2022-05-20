@@ -442,7 +442,7 @@ my_dwi = DwiTracts( params )
 assert my_dwi.initialize()
 ```
 
-The call to `initialize()` will attempt to set up all relevant information in the object, including input and output directories, subject lists, and ROI pairings. Any output directories that do not exist will be created. If output has already been generated, this method will update itself to reflect this. It will return False, and thus result in an `AssertionError`, if issues are encountered.
+The call to `initialize()` will attempt to set up all relevant information in the object, including input and output directories, subject lists, and ROI pairings. Any output directories that do not exist will be created. If output has already been generated, this method will update the object to reflect this. It will return False, and thus result in an `AssertionError`, if issues are encountered.
 
 ### 2. Bidirectional Average Distributions
 
