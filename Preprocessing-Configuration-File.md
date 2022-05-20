@@ -4,16 +4,16 @@ The parameters for preprocessing steps are detailed below. These must be specifi
 
 | Parameter | Applies To | Description | Default Value |
 | --- | --- | --- | --- |
-|`fsl_bin` | .. | .. | .. |
-|`root_dir` | .. | .. | .. |
-|`raw_dir` | .. | .. | original |
-|`deriv_dir` | .. | .. | derived/dwi |
-|`convert_dir` | .. | .. | converted/dwi |
-|`dir_format` | .. | .. | subject_first |
-|`flags_dir` | .. | .. | flags |
-|`prefix` | .. | .. | .. |
-|`session` | .. | .. | .. |
-|`subjects_file` | .. | .. | .. |
+|`fsl_bin` | FSL calls | Location of the binary executables for the FSL installation; leave unset to default to system path |  |
+|`root_dir` | Various | Path to the root directory for this project; input and output will be contained here |  |
+|`raw_dir` | _Unused_ | Path to original data | original |
+|`deriv_dir` | Various | Path to derived data directory, relative to `root_dir`; this will be the output folder for the preprocessing steps | derived/dwi |
+|`convert_dir` | Various | Path to NIFTI-format data, relative to `root_dir`; this will be the directory containing your input data | converted/dwi |
+|`dir_format` | Various | Indicates whether data are organized subject > modality (subject_first) or modality > subject (modality_first) | subject_first |
+|`flags_dir` | Various | Path where completion flag files are to be written, relative to `root_dir` | flags |
+|`prefix` | Various | Prefix string (can be empty) to prepend to subject IDs when determining paths to data |  |
+|`session` | Various | Session identifier string (can be empty); if defined, an extra session folder will be added to input/output paths |  |
+|`subjects_file` | .. | .. |  |
 |`clobber` | .. | .. | false |
 |`dryrun` | .. | .. | false |
 |`verbose` | .. | .. | true|
