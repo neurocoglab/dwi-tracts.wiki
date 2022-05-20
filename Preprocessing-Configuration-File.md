@@ -1,5 +1,7 @@
 The parameters for preprocessing steps are detailed below. These must be specified as a JSON file; see [this example](https://github.com/neurocoglab/dwi-tracts/blob/master/project/config_preprocess.json). Hierarchy is indicated by dot notation.
 
+Refer to [this webpage](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT) for a detailed explanation of FSL's FDT tools, including BedpostX and ProbtrackX.
+
 ## general
 
 | Parameter | Applies To | Description | Default Value |
