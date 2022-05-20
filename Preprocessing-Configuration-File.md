@@ -24,9 +24,9 @@ The parameters for preprocessing steps are detailed below. These must be specifi
 | Parameter | Applies To | Description | Default Value |
 | --- | --- | --- | --- |
 |`dwi_suffix` | Various | Suffix for file names related to DWI data | _dwi |
-|`anat_suffix` | Various | Suffix for file names related to anatomical T1w data | _T1w |
-|`bval_suffix` | Various | Suffix for b-values file | bval |
-|`bvec_suffix` | Various | Suffix for b-vectors file | bvec |
+|`anat_suffix` | - | Suffix for file names related to anatomical T1w data | _T1w |
+|`bval_suffix` | dtifit, bedpostx | Suffix for b-values file | bval |
+|`bvec_suffix` | dtifit, bedpostx | Suffix for b-vectors file | bvec |
 |`eddy_suffix` | eddy_correct | Suffix for eddy corrected image  | eddy |
 |`eddy_reference` | eddy_correct | Volume number for the reference volume that will be used as a target to register all other volumes to | 0 |
 |`bet_suffix` | bet | Suffix for brain-extracted image | bet |
@@ -40,17 +40,16 @@ The parameters for preprocessing steps are detailed below. These must be specifi
 
 | Parameter | Applies To | Description | Default Value |
 | --- | --- | --- | --- |
-|`roi_dir` | .. | .. |  |
-|`roi_list` | .. | .. |  |
-|`network_name` | .. | .. |  |
-|`distthresh` | .. | .. | 5.0 |
-|`sampvox` | .. | .. | 2 |
-|`nsteps` | .. | .. | 2000 |
-|`cthr` | .. | .. | 0.2 |
-|`steplength` | .. | .. | 0.5 |
-|`nsamples` | .. | .. | 8000 |
-|`fibthresh` | .. | .. | 0.01 |
-|`job_script` | .. | .. | probtrackx_job.sh |
+|`roi_dir` | probtrackx | Directory containing ROI mask files in NIFTI format |  |
+|`roi_list` | probtrackx | File listing or ROIs to process, as a text file with one name per line (no paths or extensions). Path must be absolute or relative to the current directory. ROI files must be contained in `roi_dir` |  |
+|`network_name` | probtrackx | Name for this set of ROIs |  |
+|`distthresh` | probtrackx | Parameter for probtrackx; defines a lower threshold on total streamline length (mm) | 5.0 |
+|`sampvox` | probtrackx | Parameter for probtrackx; samples random points within a sphere with radius x mm from the center of the seed voxels | 2 |
+|`nsteps` | probtrackx | Parameter for probtrackx; defines the number of steps per streamline | 2000 |
+|`cthr` | probtrackx | Parameter for probtrackx; defines the curvature threshold | 0.2 |
+|`steplength` | probtrackx | Parameter for probtrackx; defines the step length for streamline generation (mm) | 0.5 |
+|`nsamples` | probtrackx | Parameter for probtrackx; defines the number of streamlines to generate per seed voxel | 8000 |
+|`fibthresh` | probtrackx | Parameter for probtrackx; determines the volume fraction before subsidary (i.e., crossing) fibre orientations are considered | 0.01 |
 
 ## scheduler
   
