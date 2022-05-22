@@ -48,7 +48,7 @@ A skeleton preprocessing configuration file is provided [here](https://github.co
 
 ## Tract Determination
 
-Detailed description [here](config-tracts).
+Detailed description [here](Tracts-Configuration).
 
 A skeleton preprocessing configuration file is provided [here](https://github.com/neurocoglab/dwi-tracts/blob/master/project/config_tracts.json). It has six components:
 
