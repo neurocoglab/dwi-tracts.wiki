@@ -297,7 +297,7 @@ TSA values are generated per subject. Subject-wise output will be written to the
 
 The folder structure looks like this:
 
-```
+<pre><code>
 root_dir/
  ├── converted/                
  ├── derived/
@@ -307,7 +307,7 @@ root_dir/
  │    │              ├── bedpostX/
  │    │              ├── probtrackX/
  │    │              ├── reg3G/
- │    │              ├── regress_dwi/
+ │    │              ├── <b>regress_dwi/</b>
  │    │              │    ├── network1
  │    │              │    │     ├── betas_mni_{roi1}_{roi2}.nii.gz
  │    │              │    │     └── betas_mni_sm_{k}um_{roi1}_{roi2}.nii.gz
@@ -319,7 +319,7 @@ root_dir/
  │
  ├── original/
  ├── metadata/
-```
+</pre></code>
 These files are:
 
 1. betas_mni*.nii.gz, vertex-wise TSA values for this subject
