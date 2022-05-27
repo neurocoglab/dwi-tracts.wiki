@@ -189,7 +189,7 @@ Files contained in each subject directory are:
 
 1. **dwi/**
     * Brain extracted (bet) images
-    * DTI images (output of dtifit), with prefix "dti_"
+    * DTI images (output of [dtifit](https://users.fmrib.ox.ac.uk/~behrens/fdt_docs/fdt_dtifit.html)), with prefix "dti_"
     * eddy.ecclog, the log produced by eddy_correct
 2. **dwi/bedpostX/**
     * nodif_brain.nii.gz, a merged image with all B0 acquisitions from the input diffusion-weighted image, after brain extraction
