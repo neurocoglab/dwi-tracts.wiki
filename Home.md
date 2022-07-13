@@ -567,8 +567,82 @@ for threshold in [0.1,0.3,0.5]:
 
 ## Statistical Analysis
 
-As for tract determination, statistical analysis steps are performed in the Python environment. They are available as a [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [GLM Analysis.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/GLM%20Analysis.ipynb).
+As for tract determination, statistical analysis steps are performed in the Python environment. They are available as a [Jupyter Notebook](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html) called [GLM Analysis.ipynb](https://github.com/neurocoglab/dwi-tracts/blob/master/GLM%20Analysis.ipynb), that can be edited and executed in a browser window. These steps can also be run from a Python console, or embedded in a script.
+
+The steps, which must be run sequentially, are elaborated below:
+
+### 1. Initialization
+
+The GLM steps require all three sets of parameters: `preproc`, `tracts`, and `glm`. These should be loaded and placed in a single Python dict. The code below will instantiate a [DwiTractsGlm](https://github.com/neurocoglab/dwi-tracts/blob/master/dwitracts/glm.py) object and initialize it. Most issues with the configuration will be caught at this step.
+
+GLMs are defined in the configuration file, and take the following form:
+
+```
+glm_name
+ ├── factors         
+ │    ├── {factor_1}  
+ │    ├── {factor_2}
+ │    ├── ...
+ │  
+ ├── categorical
+ │    ├── {true|**false**}
+ │    ├── {**true**|false}
+ │    ├── ...
+ |
+ ├── levels
+ │    ├── factor_2
+ |    │    ├── level_1: {integer}
+ |    │    ├── level_2: {integer}
+ │    |    ├── ...
+ |    |
+ │    ├── ...
+ |
+ ├── intercept: {true|false}
+ └── outlier_z: {threshold}
+```
+
+```
+# GLM Analysis using DwiTractsGlm class
+
+config_file = 'project_full/config_glm_dmn.json'
+
+with open(config_file, 'r') as myfile:
+    params = json.loads(myfile.read())
+    
+params_gen = params['general']
+params_glm = params['glm']
+
+with open(params_gen['tracts_config_file'], 'r') as myfile:
+    json_string=myfile.read()
+    
+params['tracts'] = json.loads(json_string)
+
+with open(params_gen['preproc_config_file'], 'r') as myfile:
+    json_string=myfile.read()
+    
+params['preproc'] = json.loads(json_string)
+
+my_glm = DwiTractsGlm( params )
+
+# Initialize the object with the current parameters
+assert my_glm.initialize( )
+```
+
+### 2. Fit GLMs
+
+GLMs are specified in the configuration file ([see](https://github.com/neurocoglab/dwi-tracts/wiki/GLM-Configuration-File)). This step will run each specified GLM in sequence, creating a subdirectory for each as `glm`.`general`.`glm_output_dir`/{glm_name}. 
+
+```
+# Fit all specified GLMs and save results to target directory
+assert my_glm.fit_glms( clobber=True, verbose=True )
+```
+
+### 3. Extract distance traces
+
+This step extracts traces for each tract, using its "core" polyline (where vertices are at discrete distances along the tract) and projecting statistics onto it as explained in the [original TSA article](http://dx.doi.org/10.1038/s42003-022-03073-w).
 
 
-
-
+```
+# Extract distance traces from the GLM results
+assert my_glm.extract_distance_traces( clobber=True, verbose=True )
+```
