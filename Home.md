@@ -605,7 +605,7 @@ glm_name
 
 Factors define the model to be analyzed, which (for the example above) will be in the form:
 
-![GLM equation](https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/glm_equation.png)
+<img src="https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/glm_equation.png" height="30px">
 
 ...where **Y** are TSA values and **X** are factors.
 
@@ -613,7 +613,7 @@ Factor names correspond to column headers in the CSV table specified by `glm`.`g
 
 The code below will instantiate a [DwiTractsGlm](https://github.com/neurocoglab/dwi-tracts/blob/master/dwitracts/glm.py) object and initialize it. Most issues with the configuration will be caught at this step.
 
-```
+```python
 # GLM Analysis using DwiTractsGlm class
 
 config_file = 'project_full/config_glm_dmn.json'
@@ -644,7 +644,7 @@ assert my_glm.initialize( )
 
 GLMs are specified in the configuration file ([see](https://github.com/neurocoglab/dwi-tracts/wiki/GLM-Configuration-File)). This step will run each specified GLM in sequence, creating a subdirectory for each as `glm`.`general`.`glm_output_dir`/{glm_name}. 
 
-```
+```python
 # Fit all specified GLMs and save results to target directory
 assert my_glm.fit_glms( clobber=True, verbose=True )
 ```
@@ -654,7 +654,7 @@ assert my_glm.fit_glms( clobber=True, verbose=True )
 This step extracts traces for each tract, using its "core" polyline (where vertices are at discrete distances along the tract) and projecting statistics onto it as explained in the [original TSA article](http://dx.doi.org/10.1038/s42003-022-03073-w).
 
 
-```
+```python
 # Extract distance traces from the GLM results
 assert my_glm.extract_distance_traces( clobber=True, verbose=True )
 ```
