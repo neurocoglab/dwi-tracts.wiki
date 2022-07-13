@@ -336,32 +336,49 @@ The folder structure looks like this:
 ```
 glms/
  ├── glm-1/
- │     ├── coef
+ │     ├── coef/
  │     │     ├── {tract_name}_Intercept.nii.gz
  │     │     ├── {tract_name}_{factor}.nii.gz
- │     ├── figures
- │     │     ├── {various}.{png|svg
+ │     │ 
+ │     ├── figures/
+ │     │     ├── data/
+ │     │     │     ├── lines_{factor}_{method}.{csv
+ │     │     │     ├── scatter_{factor}_{tract_name}_{method}.csv
+ │     │     │     ├── violin_{factor}_{tract_name}_{method}.csv
+ │     │     |
+ │     │     ├── lines_{factor}_{method}.{png|svg|jpg|...}
+ │     │     ├── scatter_{factor}_{tract_name}_{method}.{png|svg|jpg|...}
+ │     │     ├── violin_{factor}_{tract_name}_{method}.{png|svg|jpg|...}
+ │     │ 
  │     ├── pajek
  │     │     ├── {stat}_{factor}_neg.net
  │     │     ├── {stat}_{factor}_pos.net
+ │     │ 
  │     ├── pval
  │     │     ├── {tract_name}_Intercept.nii.gz
  │     │     ├── {tract_name}_{factor}.nii.gz
+ │     │ 
  │     ├── pval-{method}
  │     │     ├── {tract_name}_{factor}.nii.gz
+ │     │ 
  │     ├── resid
  │     │     ├── {tract_name}.nii.gz
+ │     │ 
  │     ├── summary-{method}
  │     │     ├── resids_{tract_name}.csv
  │     │     ├── stats_{tract_name}.csv
  │     │     ├── tcounts-rft.csv
+ │     │ 
  │     ├── tval
  │     │     ├── {tract_name}_Intercept.nii.gz
  │     │     ├── {tract_name}_{factor}.nii.gz
+ │     │ 
  │     └── tval-{method}
  │           ├── {tract_name}_{factor}.nii.gz
+ │     │ 
  ├── glm-2/
  │     ├──
+...
 ```
 
 # Running
