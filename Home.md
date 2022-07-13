@@ -327,6 +327,40 @@ These files are:
 
 ## Statistical Analysis
 
+### Sample Output
+
+Sample-wise output for the statistical analysis step will be written to the same subfolder as the tract determination step, specified by `tracts.general.tracts_dir`/`tracts.general.network_name`/`glm`.`general`.`glm_output_dir`. Each individual GLM (see below) will produce output in a subfolder of this with the same name as the GLM. 
+
+The folder structure looks like this:
+
+```
+```
+glms/
+ ├── glm-1/
+ │     ├── coef
+ │     │     ├──
+ │     ├── figures
+ │     │     ├──
+ │     ├── polylines
+ │     │     ├──
+ │     ├── pval
+ │     │     ├──
+ │     ├── pval-{method}
+ │     │     ├──
+ │     ├── r2-{method}
+ │     │     ├──
+ │     ├── resid
+ │     │     ├──
+ │     ├── rsquare
+ │     │     ├──
+ │     ├── summary-{method}
+ │     │     ├──
+ │     ├── tval
+ │     │     ├──
+ │     └── tval-{method}
+ │           ├──
+```
+
 # Running
 
 ## Preprocessing
