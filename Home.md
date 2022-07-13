@@ -705,3 +705,37 @@ dwiplot.plot_distance_traces( params, tract_names )
 
 Setting `params`.`image_format` to a recognized extension (e.g., png, jpg, svg) will produced an image file storing these plots.
 
+### 6. Generate aggregrate tract images
+
+An optional step is to produce an image file aggregating across all tracts in a dataset. To do this, use the following command:
+
+```python
+# Aggregate tracts into single volumes
+assert my_glm.aggregate_tracts(prefix='tract_final_norm_bidir', op='max', verbose=True)
+```
+
+The arguments to this function are:
+
+```python
+# Aggregate all tracts and save result as single image file
+# 
+# prefix:     Prefix of the final tract file
+# op:         Aggregation to perform (one of "sum" or "max")
+# threshold:  Threshold to apply to tract probability (default=0)
+# intersects: Path to image file specifying a mask; only tracts that intersect this mask
+#              will be included in the aggregate image. Can be None. (default=None)
+# verbose:    Whether to print progress to screen
+#
+def aggregate_tracts( self, prefix, suffix='', op='max', threshold=0, intersects=None, verbose=False ):
+```
+
+Notably, to aggregate only tracts that intersect a specified mask volume, the corresponding NIFTI should be specified as a path using the "intersects" argument. This mask file must be in the same space as the tract images (i.e., have 1-to-1 voxel correspondence).
+
+For example, to aggregate only tracts traversing the corpus callosum:
+
+```python
+# Aggregate tracts crossing corpus callosum
+cc_img = '/path/to/corpus_callosum_mask.nii'
+assert my_glm.aggregate_tracts(prefix='tract_final_norm_bidir', suffix='_cc', intersects=cc_img, \
+                                op='max', threshold=0, verbose=True)
+```
