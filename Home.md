@@ -605,7 +605,7 @@ glm_name
 
 Factors define the model to be analyzed, which (for the example above) will be in the form:
 
-<img src="https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/glm_equation.png" height="30px">
+<img src="https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/glm_equation2.png" height="30px">
 
 ...where **Y** are TSA values and **X** are factors.
 
