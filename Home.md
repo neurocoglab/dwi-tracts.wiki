@@ -739,3 +739,28 @@ cc_img = '/path/to/corpus_callosum_mask.nii'
 assert my_glm.aggregate_tracts(prefix='tract_final_norm_bidir', suffix='_cc', intersects=cc_img, \
                                 op='max', threshold=0, verbose=True)
 ```
+
+### 6. Generate aggregrate statistics images
+
+Similarly, aggregate images can be generated from the tract-wise statistical images.
+
+```python
+# Aggregate stats into single volumes
+
+assert my_glm.aggregate_stats( op='max', pthres=0.05, suffix='-rft', verbose=True, clobber=True )
+```
+
+The arguments to this function are:
+```python
+# Aggregate stats voxelwise across tracts for all GLMs & factors and save to image files
+#
+# op:          The aggregation to perform; one of "max" or "mean"
+# pthres:      The p-value threshold to apply (default=0.05)
+# suffix:      Suffix indicating the statistical approach used to obtain the t-statistics
+#               (default = '-rft')
+# intersects:  Path to image file specifying a mask; only tracts that intersect this mask
+#               will be included in the aggregate image. Can be None. (default=None)
+# verbose:     Whether to print progress to screen
+#
+def aggregate_stats( self, op='max', pthres=0.05, suffix='-rft', intersects=None, verbose=False, clobber=False ):
+```
