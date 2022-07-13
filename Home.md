@@ -644,6 +644,8 @@ Factor names correspond to column headers in the CSV table specified by `glm`.`g
 
 Categorical variables must be comprised of integers, where each integer maps to a string (e.g., male=1, female=2). To define a variable as categorical, set it to true in the `categorical` subset. Then add this variable to `levels` and define all levels of the variable as a string/integer pair.
 
+For each GLM, `intercept` defines whether an intercept will be included in the analysis, and `outlier_z` defines the absolute z-value threshold beyind which data points are treated as outliers (and effectively removed from the analysis). Set this to a very high number to prevent outlier removal.
+
 The following step will run each specified GLM in sequence, creating a subdirectory for each as `glm`.`general`.`glm_output_dir`/{glm_name}: 
 
 ```python
