@@ -575,42 +575,6 @@ The steps, which must be run sequentially, are elaborated below:
 
 The GLM steps require all three sets of parameters: `preproc`, `tracts`, and `glm`. These should be loaded and placed in a single Python dict. 
 
-GLMs are defined in the configuration file, and take the following form:
-
-<pre><code>
-glm_name
- ├── factors         
- │    ├── {factor_1}  
- │    ├── {factor_2}
- │    ├── {factor_1*factor_2}
- │    ├── ...
- │  
- ├── categorical
- │    ├── {true|<b>false</b>}
- │    ├── {<b>true</b>|false}
- │    ├── {true|<b>false</b>}
- │    ├── ...
- |
- ├── levels
- │    ├── factor_2
- |    │    ├── {level_1}: {integer}
- |    │    ├── {level_2}: {integer}
- │    |    ├── ...
- |    |
- │    ├── ...
- |
- ├── intercept: {true|false}
- └── outlier_z: {threshold}
-</pre></code>
-
-Factors define the model to be analyzed, which (for the example above) will be in the form:
-
-<img src="https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/glm_equation2.png" height="30px">
-
-...where **Y** are TSA values and **X** are factors.
-
-Factor names correspond to column headers in the CSV table specified by `glm`.`general`.`covariates_file`. This file must also contain a column called "Subject" (capitalized), containing participant IDs that match those for the preprocessed images. Interactions can be included by multiplying two columns and giving the new column an appropriate name (such as "factor1*factor2").
-
 The code below will instantiate a [DwiTractsGlm](https://github.com/neurocoglab/dwi-tracts/blob/master/dwitracts/glm.py) object and initialize it. Most issues with the configuration will be caught at this step.
 
 ```python
@@ -642,7 +606,45 @@ assert my_glm.initialize( )
 
 ### 2. Fit GLMs
 
-GLMs are specified in the configuration file ([see](https://github.com/neurocoglab/dwi-tracts/wiki/GLM-Configuration-File)). This step will run each specified GLM in sequence, creating a subdirectory for each as `glm`.`general`.`glm_output_dir`/{glm_name}. 
+GLMs are specified in the configuration file ([see](https://github.com/neurocoglab/dwi-tracts/wiki/GLM-Configuration-File)), and take the following form:
+
+<pre><code>
+glm_name
+ ├── factors         
+ │    ├── {factor_1}  
+ │    ├── {factor_2}
+ │    ├── {factor_1*factor_2}
+ │    ├── ...
+ │  
+ ├── categorical
+ │    ├── {true|<b>false</b>}
+ │    ├── {<b>true</b>|false}
+ │    ├── {true|<b>false</b>}
+ │    ├── ...
+ |
+ ├── levels
+ │    ├── factor_2
+ |    │    ├── {level_1}: {integer}
+ |    │    ├── {level_2}: {integer}
+ │    |    ├── ...
+ |    |
+ │    ├── ...
+ |
+ ├── intercept: {true|false}
+ └── outlier_z: {threshold}
+</pre></code>
+
+Factors define the model to be analyzed, which (for the example above) will be in the form:
+
+<img src="https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/glm_equation.png" height="30px">
+
+...where **Y** are TSA values and **X** are factors, and **β** are the coefficients to be fit.
+
+Factor names correspond to column headers in the CSV table specified by `glm`.`general`.`covariates_file`. This file must also contain a column called "Subject" (capitalized), containing participant IDs that match those for the preprocessed images. Interactions can be included by multiplying two columns and giving the new column an appropriate name (such as "factor1*factor2").
+
+Categorical variables must be comprised of integers, where each integer maps to a string (e.g., male=1, female=2). To define a variable as categorical, set it to true in the `categorical` subset. Then add this variable to `levels` and define all levels of the variable as a string/integer pair.
+
+The following step will run each specified GLM in sequence, creating a subdirectory for each as `glm`.`general`.`glm_output_dir`/{glm_name}: 
 
 ```python
 # Fit all specified GLMs and save results to target directory
