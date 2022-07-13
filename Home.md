@@ -646,7 +646,9 @@ Categorical variables must be comprised of integers, where each integer maps to 
 
 For each GLM, `intercept` defines whether an intercept will be included in the analysis, and `outlier_z` defines the absolute z-value threshold beyind which data points are treated as outliers (and effectively removed from the analysis). Set this to a very high number to prevent outlier removal.
 
-The following step will run each specified GLM in sequence, creating a subdirectory for each as `glm`.`general`.`glm_output_dir`/{glm_name}: 
+GLMs will be run independently for all voxels where p(tract) > `glm`.`general`.`tract_threshold`.
+
+The following step will run each specified GLM in sequence, creating a subdirectory for each as `glm`.`general`.`glm_output_dir`/{glm_name} where the results will be stored: 
 
 ```python
 # Fit all specified GLMs and save results to target directory
@@ -655,10 +657,51 @@ assert my_glm.fit_glms( clobber=True, verbose=True )
 
 ### 3. Extract distance traces
 
-This step extracts traces for each tract, using its "core" polyline (where vertices are at discrete distances along the tract) and projecting statistics onto it as explained in the [original TSA article](http://dx.doi.org/10.1038/s42003-022-03073-w).
-
+This step extracts traces for each tract, using its "core" polyline (where vertices are at discrete distances along the tract) and projecting t-statistics onto each vertex as explained in the [original TSA article](http://dx.doi.org/10.1038/s42003-022-03073-w). This step produces uncorrected t-statistic projections and their corresponding p-values, along with false-discovery-rate- (FDR-) corrected p-values defined by `glm`.`general`.`fdr_method` and `glm`.`general`.`fdr_alpha`.
 
 ```python
 # Extract distance traces from the GLM results
 assert my_glm.extract_distance_traces( clobber=True, verbose=True )
 ```
+
+### 4. Random-field theory correction 
+
+It is also possible (and recommended) to use one-dimensional random field theory (1D-RFT) to apply cluster correction to the t-statistics produced in the previous step. The following step performs this correction:
+
+```python
+# Extract distance traces from the GLM results, using RFT1D cluster inference
+assert my_glm.extract_distance_traces_rft1d( clobber=True, verbose=True, debug=True )
+```
+
+### 5. Plot t-statistic traces
+
+Once t-statistics have been produced, they can be plotted as lines to get an idea of what they look like. The code below will plot a series of lines for uncorrected and corrected t-statistics projected onto the tract traces for each ROI pair:
+
+```python
+# Plot t-value distance traces
+
+# Font sizes
+params['axis_font'] = 24
+params['yticklabel_font'] = 16
+params['xticklabel_font'] = 20
+params['title_font'] = 40
+params['font_scale'] = 1.5
+params['image_format'] = 'svg'
+params['alpha'] = 0.05
+params['write_data'] = True
+
+tract_names = my_glm.tract_names.copy()
+tract_names.sort()
+
+# Uncorrected
+params['stat_type'] = 'uncorrected'
+dwiplot.plot_distance_traces( params, tract_names )
+
+# RFT corrected
+params['stat_type'] = 'rft'
+dwiplot.plot_distance_traces( params, tract_names )
+
+```
+
+Setting `params`.`image_format` to a recognized extension (e.g., png, jpg, svg) will produced an image file storing these plots.
+
