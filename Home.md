@@ -573,33 +573,45 @@ The steps, which must be run sequentially, are elaborated below:
 
 ### 1. Initialization
 
-The GLM steps require all three sets of parameters: `preproc`, `tracts`, and `glm`. These should be loaded and placed in a single Python dict. The code below will instantiate a [DwiTractsGlm](https://github.com/neurocoglab/dwi-tracts/blob/master/dwitracts/glm.py) object and initialize it. Most issues with the configuration will be caught at this step.
+The GLM steps require all three sets of parameters: `preproc`, `tracts`, and `glm`. These should be loaded and placed in a single Python dict. 
 
 GLMs are defined in the configuration file, and take the following form:
 
-```
+<pre><code>
 glm_name
  ├── factors         
  │    ├── {factor_1}  
  │    ├── {factor_2}
+ │    ├── {factor_1*factor_2}
  │    ├── ...
  │  
  ├── categorical
- │    ├── {true|**false**}
- │    ├── {**true**|false}
+ │    ├── {true|<b>false</b>}
+ │    ├── {<b>true</b>|false}
+ │    ├── {true|<b>false</b>}
  │    ├── ...
  |
  ├── levels
  │    ├── factor_2
- |    │    ├── level_1: {integer}
- |    │    ├── level_2: {integer}
+ |    │    ├── {level_1}: {integer}
+ |    │    ├── {level_2}: {integer}
  │    |    ├── ...
  |    |
  │    ├── ...
  |
  ├── intercept: {true|false}
  └── outlier_z: {threshold}
-```
+</pre></code>
+
+Factors define the model to be analyzed, which (for the example above) will be in the form:
+
+![GLM equation](https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/glm_equation.png)
+
+...where **Y** are TSA values and **X** are factors.
+
+Factor names correspond to column headers in the CSV table specified by `glm`.`general`.`covariates_file`. This file must also contain a column called "Subject" (capitalized), containing participant IDs that match those for the preprocessed images. Interactions can be included by multiplying two columns and giving the new column an appropriate name (such as "factor1*factor2").
+
+The code below will instantiate a [DwiTractsGlm](https://github.com/neurocoglab/dwi-tracts/blob/master/dwitracts/glm.py) object and initialize it. Most issues with the configuration will be caught at this step.
 
 ```
 # GLM Analysis using DwiTractsGlm class
