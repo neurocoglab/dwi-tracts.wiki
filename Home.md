@@ -329,7 +329,7 @@ These files are:
 
 ### Sample Output
 
-Sample-wise output for the statistical analysis step will be written to the same subfolder as the tract determination step, specified by `tracts.general.tracts_dir`/`tracts.general.network_name`/`glm`.`general`.`glm_output_dir`. Each individual GLM (see below) will produce output in a subfolder of this with the same name as the GLM. 
+Sample-wise output for the statistical analysis step will be written to the same subfolder as the tract determination step, specified by `tracts.general.tracts_dir`/`tracts.general.network_name`/`glm.general.glm_output_dir`. Each individual GLM (see below) will produce output in a subfolder of this with the same name as the GLM. 
 
 The folder structure looks like this:
 
@@ -342,7 +342,7 @@ glms/
  │     │ 
  │     ├── figures/
  │     │     ├── data/
- │     │     │     ├── lines_{factor}_{method}.{csv
+ │     │     │     ├── lines_{factor}_{method}.{csv}
  │     │     │     ├── scatter_{factor}_{tract_name}_{method}.csv
  │     │     │     ├── violin_{factor}_{tract_name}_{method}.csv
  │     │     |
@@ -380,6 +380,12 @@ glms/
  │     ├──
 ...
 ```
+Files contained in each subject directory are:
+
+1. **coef/**
+    * Beta coefficient images for each tract and each factor, plus the intercept if included in the model. If `glm.general.standardized_beta` is true, these coefficients with be [standardized](https://en.wikipedia.org/wiki/Standardized_coefficient).
+2. **figures/**
+    * lines_* - 
 
 # Running
 
