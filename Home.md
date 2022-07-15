@@ -346,9 +346,9 @@ glms/
  │     │     │     ├── scatter_{factor}_{tract_name}_{method}.csv
  │     │     │     ├── violin_{factor}_{tract_name}_{method}.csv
  │     │     |
- │     │     ├── lines_{factor}_{method}.{png|svg|jpg|...}
- │     │     ├── scatter_{factor}_{tract_name}_{method}.{png|svg|jpg|...}
- │     │     ├── violin_{factor}_{tract_name}_{method}.{png|svg|jpg|...}
+ │     │     ├── lines_{factor}_{method}.{png|pdf|ps|eps|svg}
+ │     │     ├── scatter_{factor}_{tract_name}_{method}.{png|pdf|ps|eps|svg}
+ │     │     ├── violin_{factor}_{tract_name}_{method}.{png|pdf|ps|eps|svg}
  │     │ 
  │     ├── pajek
  │     │     ├── {stat}_{factor}_{neg|pos}.net
@@ -385,9 +385,9 @@ Files contained in each subject directory are:
 1. **coef/**
     * Beta coefficient images for each tract and each factor, plus the intercept if included in the model. If `glm.general.standardized_beta` is true, these coefficients will be [standardized](https://en.wikipedia.org/wiki/Standardized_coefficient).
 2. **figures/**
-    * lines_{factor}_{method}.{png|svg|jpg|...}, these are trace-wise t-statistics plotted as stacked line plots, one for each factor. Plots for uncorrected and 1D-RFT-corrected statistics (indicated by "method") will be saved. The extension indicates the image format, determined by the "image_format" parameter (see [below](#7-generate-scatter-and-violin-plots)).
-    * scatter_{factor}_{tract_name}.{png|svg|jpg|...}, these are scatterplots for significant positive and/or negative effects of "factor", where this is a continuous variable. The associated linear fit line and 95% confidence intervals will also be plotted. One plot is produced for each tract with a significant 1D-RFT cluster. If "factor" is an interaction (indicated by containing an asterisk "*", see [below](#2-fit-glms)) with two levels, two scatterplots and associated fit lines will be plotted, with different colours and an associated legend.
-    * violin_{factor}_{tract_name}.{png|svg|jpg|...}, these are violin plots for significant positive and/or negative effects of "factor", where this is a categorical variable. 
+    * lines_{factor}_{method}.{png|pdf|ps|eps|svg}, these are trace-wise t-statistics plotted as stacked line plots, one for each factor. Plots for uncorrected and 1D-RFT-corrected statistics (indicated by "method") will be saved. The extension indicates the image format, determined by the "image_format" parameter (see [below](#7-generate-scatter-and-violin-plots)).
+    * scatter_{factor}_{tract_name}.{png|pdf|ps|eps|svg}, these are scatterplots for significant positive and/or negative effects of "factor", where this is a continuous variable. The associated linear fit line and 95% confidence intervals will also be plotted. One plot is produced for each tract with a significant 1D-RFT cluster. If "factor" is an interaction (indicated by containing an asterisk "*", see [below](#2-fit-glms)) with two levels, two scatterplots and associated fit lines will be plotted, with different colours and an associated legend.
+    * violin_{factor}_{tract_name}.{png|pdf|ps|eps|svg}, these are violin plots for significant positive and/or negative effects of "factor", where this is a categorical variable. 
 3. **figures/data/**
     * lines_{factor}_{method}.csv, this contains the thresholded trace-wise t-statistics used to produce the figures of the same name, for the specified correction method.
     * scatter_{factor}_{method}.csv, this contains the X ("factor") and Y (TSA) values used to produce the figures of the same name, for the specified correction method.
@@ -793,7 +793,7 @@ dwiplot.plot_distance_traces( params, tract_names )
 
 ```
 
-Setting `params.image_format` to a recognized extension (e.g., png, jpg, svg) will produced an image file storing these plots.
+Setting `params.image_format` to a recognized extension (typically: png, pdf, ps, eps, and svg) will produced an image file storing these plots.
 
 ### 7. Generate scatter and violin plots
 
@@ -838,7 +838,7 @@ params_plot['write_data'] = True
 dwiplot.plot_glm_results_all( params_plot, my_glm, verbose=True )
 ```
 
-Setting `params_plot.image_format` to a recognized extension (e.g., png, jpg, svg) will produced an image file storing these plots.
+Setting `params_plot.image_format` to a recognized extension (typically: png, pdf, ps, eps, and svg) will produced an image file storing these plots.
 
 Setting `params_plot.write_data` will write the plot data as CSV files to a subdirectory called "data".
 
