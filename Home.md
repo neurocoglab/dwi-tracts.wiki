@@ -700,15 +700,15 @@ Factors define the model to be analyzed, which (for the example above) will be i
 
 ...where **Y** are TSA values and **X** are factors, and **β** are the coefficients to be fit.
 
-Factor names correspond to column headers in the CSV table specified by `glm`.`general`.`covariates_file`. This file must also contain a column called "Subject" (capitalized), containing participant IDs that match those for the preprocessed images. Interactions can be included by multiplying two columns and giving the new column an appropriate name (such as "factor1*factor2").
+Factor names correspond to column headers in the CSV table specified by `glm.general.covariates_file`. This file must also contain a column called "Subject" (capitalized), containing participant IDs that match those for the preprocessed images. Interactions can be included by multiplying two columns and giving the new column an appropriate name (such as "factor1*factor2").
 
 Categorical variables must be comprised of integers, where each integer maps to a string (e.g., male=1, female=2). To define a variable as categorical, set it to true in the `categorical` subset. Then add this variable to `levels` and define all levels of the variable as a string/integer pair.
 
 For each GLM, `intercept` defines whether an intercept will be included in the analysis, and `outlier_z` defines the absolute z-value threshold beyind which data points are treated as outliers (and effectively removed from the analysis). Set this to a very high number to prevent outlier removal.
 
-GLMs will be run independently for all voxels where p(tract) > `glm`.`general`.`tract_threshold`.
+GLMs will be run independently for all voxels where p(tract) > `glm.general.tract_threshold`.
 
-The following step will run each specified GLM in sequence, creating a subdirectory for each as `glm`.`general`.`glm_output_dir`/{glm_name} where the results will be stored: 
+The following step will run each specified GLM in sequence, creating a subdirectory for each as `glm.general.glm_output_dir`/{glm_name} where the results will be stored: 
 
 ```python
 # Fit all specified GLMs and save results to target directory
@@ -717,7 +717,7 @@ assert my_glm.fit_glms( clobber=True, verbose=True )
 
 ### 3. Extract distance traces
 
-This step extracts traces for each tract, using its "core" polyline (where vertices are at discrete distances along the tract) and projecting t-statistics onto each vertex as explained in the [original TSA article](http://dx.doi.org/10.1038/s42003-022-03073-w). This step produces uncorrected t-statistic projections and their corresponding p-values, along with false-discovery-rate- (FDR-) corrected p-values defined by `glm`.`general`.`fdr_method` and `glm`.`general`.`fdr_alpha`.
+This step extracts traces for each tract, using its "core" polyline (where vertices are at discrete distances along the tract) and projecting t-statistics onto each vertex as explained in the [original TSA article](http://dx.doi.org/10.1038/s42003-022-03073-w). This step produces uncorrected t-statistic projections and their corresponding p-values, along with false-discovery-rate- (FDR-) corrected p-values defined by `glm.general.fdr_method` and `glm.general.fdr_alpha`.
 
 ```python
 # Extract distance traces from the GLM results
@@ -808,9 +808,9 @@ params_plot['write_data'] = True
 dwiplot.plot_glm_results_all( params_plot, my_glm, verbose=True )
 ```
 
-Setting `params_plot`.`image_format` to a recognized extension (e.g., png, jpg, svg) will produced an image file storing these plots.
+Setting `params_plot.image_format` to a recognized extension (e.g., png, jpg, svg) will produced an image file storing these plots.
 
-Setting `params_plot`.`write_data` will write the plot data as CSV files to a subdirectory called "data".
+Setting `params_plot.write_data` will write the plot data as CSV files to a subdirectory called "data".
 
 ### 7. Generate aggregrate tract images
 
