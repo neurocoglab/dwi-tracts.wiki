@@ -793,7 +793,7 @@ dwiplot.plot_distance_traces( params, tract_names )
 
 ```
 
-Setting `params`.`image_format` to a recognized extension (e.g., png, jpg, svg) will produced an image file storing these plots.
+Setting `params.image_format` to a recognized extension (e.g., png, jpg, svg) will produced an image file storing these plots.
 
 ### 7. Generate scatter and violin plots
 
