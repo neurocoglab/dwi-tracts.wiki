@@ -730,7 +730,7 @@ Factors define the model to be analyzed, which (for the example above) will be i
 
 ...where **Y** are TSA values and **X** are factors, and **β** are the coefficients to be fit.
 
-Factor names correspond to column headers in the CSV table specified by `glm.general.covariates_file`. This file must also contain a column called "Subject" (capitalized), containing participant IDs that match those for the preprocessed images. Interactions can be included by multiplying two columns and giving the new column an appropriate name (such as "factor1*factor2").
+Factor names correspond to column headers in the CSV table specified by `glm.general.covariates_file`. This file must also contain a column called "Subject" (capitalized), containing participant IDs that match those for the preprocessed images. Interactions can be included by multiplying two columns and naming the new column with the factor names delimited by an asterisk (e.g., "factor_1*factor_2").
 
 Categorical variables must be comprised of integers, where each integer maps to a string (e.g., male=1, female=2). To define a variable as categorical, set it to true in the `categorical` subset. Then add this variable to `levels` and define all levels of the variable as a string/integer pair.
 
