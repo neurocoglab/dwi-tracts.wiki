@@ -351,8 +351,7 @@ glms/
  │     │     ├── violin_{factor}_{tract_name}_{method}.{png|svg|jpg|...}
  │     │ 
  │     ├── pajek
- │     │     ├── {stat}_{factor}_neg.net
- │     │     ├── {stat}_{factor}_pos.net
+ │     │     ├── {stat}_{factor}_{neg|pos}.net
  │     │ 
  │     ├── pval
  │     │     ├── {tract_name}_Intercept.nii.gz
@@ -383,7 +382,7 @@ glms/
 Files contained in each subject directory are:
 
 1. **coef/**
-    * Beta coefficient images for each tract and each factor, plus the intercept if included in the model. If `glm.general.standardized_beta` is true, these coefficients with be [standardized](https://en.wikipedia.org/wiki/Standardized_coefficient).
+    * Beta coefficient images for each tract and each factor, plus the intercept if included in the model. If `glm.general.standardized_beta` is true, these coefficients will be [standardized](https://en.wikipedia.org/wiki/Standardized_coefficient).
 2. **figures/**
     * lines_{factor}_{method}.{png|svg|jpg|...}, these are trace-wise t-statistics plotted as stacked line plots, one for each factor. Plots for uncorrected and 1D-RFT-corrected statistics (indicated by "method") will be saved. The extension indicates the image format, determined by the "image_type" parameter (see below).
     * scatter_{factor}_{tract_name}.{png|svg|jpg|...}, these are scatterplots for significant positive and/or negative effects of "factor", where this is a continuous variable. The associated linear fit line and 95% confidence intervals will also be plotted. One plot is produced for each tract with a significant 1D-RFT cluster. If "factor" is an interaction (indicated by containing an asterisk "*", see below) with two levels, two scatterplots and associated fit lines will be plotted, with different colours and an associated legend.
@@ -392,6 +391,20 @@ Files contained in each subject directory are:
     * lines_{factor}_{method}.csv, this contains the thresholded trace-wise t-statistics used to produce the figures of the same name, for the specified correction method.
     * scatter_{factor}_{method}.csv, this contains the X ("factor") and Y (TSA) values used to produce the figures of the same name, for the specified correction method.
     * violin_{factor}_{method}.csv, this contains the X ("factor") and Y (TSA) values used to produce the figures of the same name, for the specified correction method.
+4. **pajek/**
+    * {stat}_{factor}_{neg|pos}.net, these are [Pajek graph format](https://gephi.org/users/supported-graph-formats/pajek-net-format/) files, representing the source network as a set of graph vertices (one per ROI) and edges. Edges will will be associated with weights representing "stat". The stat "tsum-rft" indicates the the sum of t-statistics within significant 1D-RFT clusters. Separate graphs will be produced for positive and negative effects.
+5. **pval/**
+    * {tract_name}_{factor}.nii.gz, these are image files containing p-values associated with t statistics, testing the "factor" coefficient against the null hypothesis. P values will have had FDR correction only, as specified in the configuration (see below).
+    * {tract_name}_Intercept.nii.gz, same but for the intercept term
+6. **pval-{method}/**
+    * {tract_name}_{factor}.nii.gz, same as previous, except values have been corrected by "method"; e.g., "rtf" indicates that 1D-RFT correction was applied. 
+7. **resid/**
+    * {tract_name}.nii.gz, this is a 4D image where each voxel contains a vector of size N (sample size) representing the GLM residual error.
+8. **summary-{method}**
+    * resids_{tract_name}.csv, summarized residuals, projected onto each distance *d* for the given tract.
+    * stats_{tract_name}.csv, summarized statistics, projected onto each distance *d* for the given tract.
+    * tcounts-rft.csv, contains the t count, sum, max, and mean for each ROI pair, factor, and effect direction (pos/neg).
+9. 
 
 # Running
 
