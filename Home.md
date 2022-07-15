@@ -728,7 +728,7 @@ Factors define the model to be analyzed, which (for the example above) will be i
 
 <img src="https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/glm_equation.png" height="30px">
 
-...where **Y** are TSA values and **X** are factors, and **β** are the coefficients to be fit.
+...where **Y** are TSA values, **X** are factors, and **β** are the coefficients to be fit.
 
 Factor names correspond to column headers in the CSV table specified by `glm.general.covariates_file`. This file must also contain a column called "Subject" (capitalized), containing participant IDs that match those for the preprocessed images. Interactions can be included by multiplying two columns and naming the new column with the factor names delimited by an asterisk (e.g., "factor_1*factor_2").
 
