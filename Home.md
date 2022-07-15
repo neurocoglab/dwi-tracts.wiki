@@ -402,7 +402,7 @@ Files contained in each subject directory are:
     * {tract_name}_{factor}.nii.gz, same as (5), except p-values have been corrected by "method"; e.g., "rtf" indicates that 1D-RFT correction was applied.
 7. **resid/**
     * {tract_name}.nii.gz, this is a 4D image where each voxel contains a vector of size N (sample size) representing the GLM residual error.
-8. **summary-{method}**
+8. **summary-{method}/**
     * resids_{tract_name}.csv, summarized residuals, projected onto each distance *d* for the given tract.
     * stats_{tract_name}.csv, summarized statistics, projected onto each distance *d* for the given tract.
     * tcounts-rft.csv, contains the t count, sum, max, and mean for each ROI pair, factor, and effect direction (pos/neg).
