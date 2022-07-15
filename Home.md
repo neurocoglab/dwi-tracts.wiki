@@ -385,7 +385,13 @@ Files contained in each subject directory are:
 1. **coef/**
     * Beta coefficient images for each tract and each factor, plus the intercept if included in the model. If `glm.general.standardized_beta` is true, these coefficients with be [standardized](https://en.wikipedia.org/wiki/Standardized_coefficient).
 2. **figures/**
-    * lines_* - 
+    * lines_{factor}_{method}.{png|svg|jpg|...}, these are trace-wise t-statistics plotted as stacked line plots, one for each factor. Plots for uncorrected and 1D-RFT-corrected statistics (indicated by "method") will be saved. The extension indicates the image format, determined by the "image_type" parameter (see below).
+    * scatter_{factor}_{tract_name}.{png|svg|jpg|...}, these are scatterplots for significant positive and/or negative effects of "factor", where this is a continuous variable. The associated linear fit line and 95% confidence intervals will also be plotted. One plot is produced for each tract with a significant 1D-RFT cluster. If "factor" is an interaction (indicated by containing an asterisk "*", see below) with two levels, two scatterplots and associated fit lines will be plotted, with different colours and an associated legend.
+    * violin_{factor}_{tract_name}.{png|svg|jpg|...}, these are violin plots for significant positive and/or negative effects of "factor", where this is a categorical variable. 
+3. **figures/data/**
+    * lines_{factor}_{method}.csv, this contains the thresholded trace-wise t-statistics used to produce the figures of the same name, for the specified correction method.
+    * scatter_{factor}_{method}.csv, this contains the X ("factor") and Y (TSA) values used to produce the figures of the same name, for the specified correction method.
+    * violin_{factor}_{method}.csv, this contains the X ("factor") and Y (TSA) values used to produce the figures of the same name, for the specified correction method.
 
 # Running
 
