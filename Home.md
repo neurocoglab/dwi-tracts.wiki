@@ -354,8 +354,9 @@ glms/
  │     │     ├── {stat}_{factor}_{neg|pos}.net
  │     │ 
  │     ├── pval
- │     │     ├── {tract_name}_Intercept.nii.gz
  │     │     ├── {tract_name}_{factor}.nii.gz
+ │     │     ├── fdr_{tract_name}_{factor}.nii.gz
+ │     │     ├── sigfdr_{tract_name}_{factor}.nii.gz
  │     │ 
  │     ├── pval-{method}
  │     │     ├── {tract_name}_{factor}.nii.gz
@@ -394,17 +395,22 @@ Files contained in each subject directory are:
 4. **pajek/**
     * {stat}_{factor}_{neg|pos}.net, these are [Pajek graph format](https://gephi.org/users/supported-graph-formats/pajek-net-format/) files, representing the source network as a set of graph vertices (one per ROI) and edges. Edges will will be associated with weights representing "stat". The stat "tsum-rft" indicates the the sum of t-statistics within significant 1D-RFT clusters. Separate graphs will be produced for positive and negative effects.
 5. **pval/**
-    * {tract_name}_{factor}.nii.gz, these are image files containing p-values associated with t statistics, testing the "factor" coefficient against the null hypothesis. P values will have had FDR correction only, as specified in the configuration (see below).
-    * {tract_name}_Intercept.nii.gz, same but for the intercept term
+    * {tract_name}_{factor}.nii.gz, these are image files containing uncorrected p-values associated with t statistics, testing the "factor" coefficient against the null hypothesis.
+    * fdr_{tract_name}_{factor}.nii.gz, same as previous but containing FDR-corrected p-values, determined by `glm.general.fdr_method`. 
+    * sigfdr_{tract_name}_{factor}.nii.gz, same as previous but thresholded at `glm.general.fdr_alpha`.
 6. **pval-{method}/**
-    * {tract_name}_{factor}.nii.gz, same as previous, except values have been corrected by "method"; e.g., "rtf" indicates that 1D-RFT correction was applied. 
+    * {tract_name}_{factor}.nii.gz, same as (5), except p-values have been corrected by "method"; e.g., "rtf" indicates that 1D-RFT correction was applied.
 7. **resid/**
     * {tract_name}.nii.gz, this is a 4D image where each voxel contains a vector of size N (sample size) representing the GLM residual error.
 8. **summary-{method}**
     * resids_{tract_name}.csv, summarized residuals, projected onto each distance *d* for the given tract.
     * stats_{tract_name}.csv, summarized statistics, projected onto each distance *d* for the given tract.
     * tcounts-rft.csv, contains the t count, sum, max, and mean for each ROI pair, factor, and effect direction (pos/neg).
-9. 
+9. **tval/**
+    * {tract_name}_{factor}.nii.gz, these are image files containing t statistics testing the "factor" coefficient against the null hypothesis. They will be thresholded by `glm.general.tract_threshold` but not by statistics.
+    * {tract_name}_Intercept.nii.gz, same for the intercept term
+10. **tval-{method}/**
+    * {tract_name}_{factor}.nii.gz, these are image files containing t statistics testing the "factor" coefficient against the null hypothesis. Voxels at each distance will contain the summarized t statistic, corrected and thresholded at p_rft < alpha and p_fdr < `glm.traces.fdr_alpha` (see original article for details).
 
 # Running
 
