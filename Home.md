@@ -663,6 +663,11 @@ The GLM steps require all three sets of parameters: `preproc`, `tracts`, and `gl
 The code below will instantiate a [DwiTractsGlm](https://github.com/neurocoglab/dwi-tracts/blob/master/dwitracts/glm.py) object and initialize it. Most issues with the configuration will be caught at this step.
 
 ```python
+# Imports
+import json
+from dwitracts.glm import DwiTractsGlm
+import dwitracts.plot as dwiplot
+
 # GLM Analysis using DwiTractsGlm class
 
 config_file = 'project_full/config_glm_dmn.json'
