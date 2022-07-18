@@ -399,7 +399,7 @@ Files contained in each subject directory are:
     * fdr_{tract_name}_{factor}.nii.gz, same as previous but containing FDR-corrected p-values, determined by `glm.general.fdr_method`. 
     * sigfdr_{tract_name}_{factor}.nii.gz, same as previous but thresholded at `glm.general.fdr_alpha`.
 6. **pval-{method}/**
-    * {tract_name}_{factor}.nii.gz, same as (5), except p-values have been corrected by "method"; e.g., "rtf" indicates that 1D-RFT correction was applied.
+    * {tract_name}_{factor}.nii.gz, same as (5), except p-values have been corrected by "method"; e.g., "rft_thr50" indicates that 1D-RFT correction was applied, after an initial tract threshold of 0.50.
 7. **resid/**
     * {tract_name}.nii.gz, this is a 4D image where each voxel contains a vector of size N (sample size) representing the GLM residual error.
 8. **summary-{method}/**
