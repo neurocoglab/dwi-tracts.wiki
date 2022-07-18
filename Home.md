@@ -375,7 +375,7 @@ glms/
  │     │ 
  │     └── tval-{method}
  │           ├── {tract_name}_{factor}.nii.gz
- │     │ 
+ │      
  ├── glm-2/
  │     ├──
 ...
