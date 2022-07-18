@@ -734,7 +734,7 @@ Factor names correspond to column headers in the CSV table specified by `glm.gen
 
 Categorical variables must be comprised of integers, where each integer maps to a string (e.g., male=1, female=2). To define a variable as categorical, set it to true in the `categorical` subset. Then add this variable to `levels` and define all levels of the variable as a string/integer pair.
 
-For each GLM, `intercept` defines whether an intercept will be included in the analysis, and `outlier_z` defines the absolute z-value threshold beyind which data points are treated as outliers (and effectively removed from the analysis). Set this to a very high number to prevent outlier removal.
+For each GLM, `intercept` defines whether an intercept will be included in the analysis, and `outlier_z` defines the absolute z-value threshold beyond which data points are treated as outliers (and effectively removed from the analysis). Set this to a very high number to prevent outlier removal.
 
 GLMs will be run independently for all voxels where p(tract) > `glm.general.tract_threshold`.
 
@@ -793,7 +793,7 @@ dwiplot.plot_distance_traces( params, tract_names )
 
 ```
 
-Setting `params.image_format` to a recognized extension (typically: png, pdf, ps, eps, and svg) will produced an image file storing these plots.
+Setting `params.image_format` to a recognized extension (typically: png, pdf, ps, eps, and svg) will produce an image file storing these plots.
 
 ### 7. Generate scatter and violin plots
 
