@@ -747,7 +747,7 @@ assert my_glm.fit_glms( clobber=True, verbose=True )
 
 ### 3. Extract distance traces
 
-This step extracts traces for each tract, using its "core" polyline (where vertices are at discrete distances along the tract). T-statistics are summarised across voxels at each discrete distance according to the `glm.general.summary_metric` parameter (one of "max", "mean", or "median"), and projected onto the polyline vertices. The "max" metric is recommended. This determines the voxel with the maximal *t'* value after weighting by distance to the core polyline and projects its original *t* value, as explained in the [original article](http://dx.doi.org/10.1038/s42003-022-03073-w). This step produces uncorrected t-statistic projections and their corresponding p-values, along with false-discovery-rate- (FDR-) corrected p-values defined by `glm.general.fdr_method` and `glm.general.fdr_alpha`.
+This step extracts traces for each tract, using its "core" polyline (where vertices are at discrete distances along the tract). T-statistics are summarised across voxels at each discrete distance according to the `glm.general.summary_metric` parameter (one of "max", "mean", or "median"), and projected onto the polyline vertices. The "max" metric is recommended. This determines the voxel with the maximal **t'** value after weighting by distance to the core polyline and projects its original **t** value, as explained in the [original article](http://dx.doi.org/10.1038/s42003-022-03073-w). This step produces uncorrected t-statistic projections and their corresponding p-values, along with false-discovery-rate- (FDR-) corrected p-values defined by `glm.general.fdr_method` and `glm.general.fdr_alpha`.
 
 ```python
 # Extract distance traces from the GLM results
@@ -795,6 +795,12 @@ dwiplot.plot_distance_traces( params, tract_names )
 
 Setting `params.image_format` to a recognized extension (typically: png, pdf, ps, eps, and svg) will produce an image file storing these plots.
 
+The output from this step will look something like this:
+
+![Image showing distance trace lines figure](https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/traces_dmn.png)
+
+For scale, the spacing between lines is **t=1**.
+
 ### 7. Generate scatter and violin plots
 
 Once the above steps have been completed, you can plot the results as scatterplots (for continuous variables) and violin plots (for categorical variables). Scatterplots include regression lines and associated confidence intervals, and can also show interactions for categorical variables with two levels.
@@ -841,6 +847,10 @@ dwiplot.plot_glm_results_all( params_plot, my_glm, verbose=True )
 Setting `params_plot.image_format` to a recognized extension (typically: png, pdf, ps, eps, and svg) will produced an image file storing these plots.
 
 Setting `params_plot.write_data` will write the plot data as CSV files to a subdirectory called "data".
+
+The resulting figures will look something like this:
+
+![Example scatter and violin plot figure](https://github.com/neurocoglab/dwi-tracts/blob/master/docs/wiki/resources/scatter_violin_example.png)
 
 ### 7. Generate aggregrate tract images
 
