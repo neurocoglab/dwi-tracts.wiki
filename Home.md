@@ -390,8 +390,8 @@ Files contained in each subject directory are:
     * violin_{factor}_{tract_name}.{png|pdf|ps|eps|svg}, these are violin plots for significant positive and/or negative effects of "factor", where this is a categorical variable. 
 3. **figures/data/**
     * lines_{factor}_{method}.csv, this contains the thresholded trace-wise t-statistics used to produce the figures of the same name, for the specified correction method.
-    * scatter_{factor}_{method}.csv, this contains the X ("factor") and Y (TSA) values used to produce the figures of the same name, for the specified correction method.
-    * violin_{factor}_{method}.csv, this contains the X ("factor") and Y (TSA) values used to produce the figures of the same name, for the specified correction method.
+    * scatter_{factor}_{method}.csv, this contains a table (with header) from values used to produce the figures of the same name, for the specified correction method. Columns are: Effect direction (positive/negative), X (factor) values, and Y (TSA) values.
+    * violin_{factor}_{method}.csv, this contains a table (with header) from values used to produce the figures of the same name, for the specified correction method. Columns are: Effect direction (positive/negative), factor name, and Y (TSA) values.
 4. **pajek/**
     * {stat}_{factor}_{neg|pos}.net, these are [Pajek graph format](https://gephi.org/users/supported-graph-formats/pajek-net-format/) files, representing the source network as a set of graph vertices (one per ROI) and edges. Edges will will be associated with weights representing "stat". The stat "tsum-rft" indicates the the sum of t-statistics within significant 1D-RFT clusters. Separate graphs will be produced for positive and negative effects.
 5. **pval/**
